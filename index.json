@@ -22,7 +22,7 @@
       "sha256": "4a40ab8f6d4ebbbace55efd86dcd4226fbb32cde3a53552053a00056860eead1",
       "status": "tested",
       "tests": 28,
-      "version": "0.2.0"
+      "version": "0.3.0"
     },
     {
       "author": "Its2Pawan",
@@ -45,7 +45,7 @@
       "sha256": "a284d4559345631ea5d1390e3779ea7fcbea89421bb0bd86e9cb2e79ceb23e4e",
       "status": "tested",
       "tests": 33,
-      "version": "0.2.0"
+      "version": "0.3.0"
     },
     {
       "author": "Its2Pawan",
@@ -68,7 +68,7 @@
       "sha256": "4dc87a65fc838412d634d4533b7f8376371f441dba7a478dd86cf3d8ac5d4514",
       "status": "tested",
       "tests": 33,
-      "version": "0.2.0"
+      "version": "0.3.0"
     },
     {
       "author": "Its2Pawan",
@@ -91,7 +91,7 @@
       "sha256": "6ffd695a4c52db61979b3a73fa56cc8a7fb1908bc43bb7dd3459f68474ad11dc",
       "status": "tested",
       "tests": 23,
-      "version": "0.2.0"
+      "version": "0.3.0"
     },
     {
       "author": "Its2Pawan",
@@ -113,7 +113,7 @@
       "sha256": "c34c95548fd56cccd5173e2358a51304bb8586ae5aa461fbf489758ec8832d2f",
       "status": "design-only",
       "tests": 9,
-      "version": "0.2.0"
+      "version": "0.3.0"
     },
     {
       "author": "Its2Pawan",
@@ -137,7 +137,7 @@
       "sha256": "2a6d61a7e5e240a685ee4fb6d943e8826c9adc5ca291d9afa40d74c74a3ba103",
       "status": "tested",
       "tests": 28,
-      "version": "0.2.0"
+      "version": "0.3.0"
     },
     {
       "author": "Its2Pawan",
@@ -161,7 +161,7 @@
       "sha256": "09ddb17112936b5fe768c1ce1de93d67f35b233d851fb0953f218c16083a7f07",
       "status": "tested",
       "tests": 29,
-      "version": "0.2.0"
+      "version": "0.3.0"
     },
     {
       "author": "Its2Pawan",
@@ -184,7 +184,7 @@
       "sha256": "1cf1751238ab30f0044c570799ba4e737e45df2da110bee604ff036061acc651",
       "status": "tested",
       "tests": 31,
-      "version": "0.2.0"
+      "version": "0.3.0"
     },
     {
       "author": "Its2Pawan",
@@ -207,10 +207,142 @@
       "sha256": "9aa59154907a46b3a5e4a59828a1abc9e85caea723bcff85a55a0b69d594634a",
       "status": "tested",
       "tests": 30,
-      "version": "0.2.0"
+      "version": "0.3.0"
+    },
+    {
+      "author": "Its2Pawan",
+      "description": "SHA-256 hash (FIPS 180-4), streaming + hex",
+      "install": {
+        "bazel": "@rattle_libraries//rattle-sha256:rattle-sha256",
+        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-sha256",
+        "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
+      },
+      "keywords": [
+        "sha256",
+        "hash",
+        "checksum"
+      ],
+      "license": "MIT",
+      "name": "rattle-sha256",
+      "path": "rattle-sha256",
+      "repo": "https://github.com/Its2Pawan/rattle-libraries",
+      "sha256": "60cdd7bb5991e1949ebb7f0bfe59e6780232955e8cfb0e7135c1d3fcfa70f05f",
+      "status": "tested",
+      "tests": 12,
+      "version": "0.3.0"
+    },
+    {
+      "author": "Its2Pawan",
+      "description": "UUID v4 generate, parse, validate",
+      "install": {
+        "bazel": "@rattle_libraries//rattle-uuid:rattle-uuid",
+        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-uuid",
+        "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
+      },
+      "keywords": [
+        "uuid",
+        "id",
+        "guid"
+      ],
+      "license": "MIT",
+      "name": "rattle-uuid",
+      "path": "rattle-uuid",
+      "repo": "https://github.com/Its2Pawan/rattle-libraries",
+      "sha256": "d79521bc9e4d3026578ae9b984ca976be3e939c4045850d22d6198561339bb17",
+      "status": "tested",
+      "tests": 15,
+      "version": "0.3.0"
+    },
+    {
+      "author": "Its2Pawan",
+      "description": "LRU cache with per-entry TTL and stats",
+      "install": {
+        "bazel": "@rattle_libraries//rattle-cache:rattle-cache",
+        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-cache",
+        "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
+      },
+      "keywords": [
+        "cache",
+        "lru",
+        "ttl"
+      ],
+      "license": "MIT",
+      "name": "rattle-cache",
+      "path": "rattle-cache",
+      "repo": "https://github.com/Its2Pawan/rattle-libraries",
+      "sha256": "68044c6d34e4590c812a89c466e01b546b8c87593dfa8c6c41e3b7a946ef9b14",
+      "status": "tested",
+      "tests": 18,
+      "version": "0.3.0"
+    },
+    {
+      "author": "Its2Pawan",
+      "description": "Retry policy: exponential backoff, jitter, deadline",
+      "install": {
+        "bazel": "@rattle_libraries//rattle-retry:rattle-retry",
+        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-retry",
+        "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
+      },
+      "keywords": [
+        "retry",
+        "backoff",
+        "resilience"
+      ],
+      "license": "MIT",
+      "name": "rattle-retry",
+      "path": "rattle-retry",
+      "repo": "https://github.com/Its2Pawan/rattle-libraries",
+      "sha256": "80ff1f3add769518feeb4d03b05ca33d58bda5012e9e1043edb3d998a5a1f315",
+      "status": "tested",
+      "tests": 24,
+      "version": "0.3.0"
+    },
+    {
+      "author": "Its2Pawan",
+      "description": "Redis RESP2 protocol encoder + parser",
+      "install": {
+        "bazel": "@rattle_libraries//rattle-redis:rattle-redis",
+        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-redis",
+        "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
+      },
+      "keywords": [
+        "redis",
+        "resp",
+        "protocol"
+      ],
+      "license": "MIT",
+      "name": "rattle-redis",
+      "path": "rattle-redis",
+      "repo": "https://github.com/Its2Pawan/rattle-libraries",
+      "sha256": "f39bdd8ec55d59099ea19262e08c82f67934eef1f8caf7f6eb2e60513a50e2c8",
+      "status": "tested",
+      "tests": 26,
+      "version": "0.3.0"
+    },
+    {
+      "author": "Its2Pawan",
+      "description": "Discord slash command + interaction payload builders",
+      "install": {
+        "bazel": "@rattle_libraries//rattle-discord-commands:rattle-discord-commands",
+        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-discord-commands",
+        "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
+      },
+      "keywords": [
+        "discord",
+        "slash-commands",
+        "interactions"
+      ],
+      "license": "MIT",
+      "name": "rattle-discord-commands",
+      "path": "rattle-discord-commands",
+      "repo": "https://github.com/Its2Pawan/rattle-libraries",
+      "sha256": "a8894830ce1f07b24b70b52107a4a8a7f446e4b360bfa086ad5ceed5b72018c2",
+      "status": "tested",
+      "tests": 23,
+      "version": "0.3.0"
     }
   ],
   "unofficial": true,
   "updated": "2026-12-22",
-  "version": 1
+  "version": "0.3.0"
 }
