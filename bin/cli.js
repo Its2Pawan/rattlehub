@@ -29,8 +29,17 @@ Commands:
   list                      List every package in the registry
   info <package>            Show full details for one package
   install <package> [...]   Install one or more packages
+  init [folder] [--force] [--name <name>]
+                            Scaffold a new package (rattlehub.json, src/, ...)
   publish --name <name> --version <x.y.z> --description <text> --author <author> --repo <url>
-                            Print a registry entry JSON for a package
+                            Print a registry entry JSON for a package (manual)
+  publish --auto [--folder <dir>] [--name <name>] [--version <x.y.z>] [...]
+                            Auto-publish the package in <dir> (default "."):
+                            opens a pull request. Needs RATTLEHUB_TOKEN in
+                            the environment (a GitHub token).
+  publish --dry-run [--folder <dir>] [...]
+                            Validate and preview auto-publish without
+                            opening a pull request (no token needed)
   help                      Show this help
   --help, -h                Show this help
   --version, -v             Show the rattlehub version
@@ -40,7 +49,11 @@ Options:
                             (https only; http:// is rejected). Works with
                             search, list, info and install.
   --target <dir>            install: directory to install into
-  --force                   install: overwrite existing files
+  --force                   install/init: overwrite existing files
+  --folder <dir>            publish: package folder (default ".")
+  --auto                    publish: auto-publish via pull request
+                            (set RATTLEHUB_TOKEN in the environment)
+  --dry-run                 publish: preview auto-publish, change nothing
 
 Examples:
   rattlehub list
@@ -48,6 +61,9 @@ Examples:
   rattlehub info rattle-json
   rattlehub install rattle-json rattle-http
   rattlehub search discord --index https://example.com/index.json
+  rattlehub init my-package
+  rattlehub publish --auto --folder ./my-package
+  rattlehub publish --dry-run --folder ./my-package
 
 Note: RattleHub is an unofficial, community registry. It is not
 affiliated with, or endorsed by, the Rattle language project.`;
@@ -110,6 +126,71 @@ function rejectUnknownFlags(positional, command) {
       `Unknown option for "${command}": ${unknown.join(', ')}\nRun "rattlehub --help" for usage.`
     );
   }
+}
+
+/**
+ * Parse a command's own flags from its raw args (rest.slice(1)).
+ * parseArgs forwards unknown --flags (and --force) into `rest`, and
+ * --target as a bare token without its value, so init/publish parse
+ * that array themselves here. Boolean flags take no value; an unknown
+ * flag or a missing value is a usage error (exit 2) naming the flag.
+ */
+function parseCommandFlags(args, command, valueFlags, booleanFlags) {
+  const values = {};
+  const booleans = new Set();
+  const positional = [];
+
+  for (let i = 0; i < args.length; i++) {
+    const arg = String(args[i]);
+    if (!arg.startsWith('--')) {
+      positional.push(arg);
+      continue;
+    }
+    const eq = arg.indexOf('=');
+    const key = eq === -1 ? arg.slice(2) : arg.slice(2, eq);
+    if (booleanFlags.has(key)) {
+      if (eq !== -1) {
+        throw new UsageError(
+          `--${key} takes no value. Usage: rattlehub ${command} --${key}\nRun "rattlehub --help" for usage.`
+        );
+      }
+      booleans.add(key);
+    } else if (valueFlags.has(key)) {
+      let value;
+      if (eq !== -1) {
+        value = arg.slice(eq + 1);
+      } else {
+        const next = args[i + 1];
+        if (next === undefined || String(next).startsWith('--')) {
+          throw new UsageError(
+            `Missing value for --${key}. Usage: rattlehub ${command} --${key} <value>`
+          );
+        }
+        value = String(next);
+        i += 1;
+      }
+      if (!value) {
+        throw new UsageError(
+          `Missing value for --${key}. Usage: rattlehub ${command} --${key} <value>`
+        );
+      }
+      values[key] = value;
+    } else {
+      throw new UsageError(
+        `Unknown option for "${command}": --${key}\nRun "rattlehub --help" for usage.`
+      );
+    }
+  }
+
+  return { values, booleans, positional };
+}
+
+function isMissingModule(err, request) {
+  return Boolean(
+    err &&
+      err.code === 'MODULE_NOT_FOUND' &&
+      String(err.message || '').includes(request)
+  );
 }
 
 async function run(argv) {
@@ -193,11 +274,158 @@ async function run(argv) {
       return 0;
     }
 
+    case 'init': {
+      // init [folder] [--force] [--name <name>] — parse raw args
+      // (rest.slice(1)) so --force, which parseArgs extracts into
+      // options and also forwards into rest, is seen here.
+      const initArgs = rest.slice(1); // drop the "init" command itself
+      const { values, booleans, positional: initPositional } = parseCommandFlags(
+        initArgs,
+        command,
+        new Set(['name']),
+        new Set(['force'])
+      );
+      if (initPositional.length > 1) {
+        throw new UsageError(
+          `Unexpected argument: ${initPositional[1]}\nUsage: rattlehub init [folder] [--force] [--name <name>]`
+        );
+      }
+      const folder = initPositional[0] || '.';
+      // Lazy require so other commands keep working even while
+      // lib/init.js is not integrated yet.
+      let initPackage;
+      try {
+        ({ initPackage } = require('../lib/init'));
+      } catch (err) {
+        if (isMissingModule(err, '../lib/init')) {
+          throw new Error('Init is not available in this build: lib/init.js is missing.');
+        }
+        throw err;
+      }
+      if (typeof initPackage !== 'function') {
+        throw new Error('Init is not available in this build: lib/init.js does not export initPackage.');
+      }
+      const result = await initPackage(folder, {
+        force: booleans.has('force'),
+        name: values.name,
+      });
+      if (typeof result === 'string' && result) {
+        console.log(result);
+      } else if (result && typeof result === 'object') {
+        if (typeof result.message === 'string' && result.message) {
+          console.log(result.message);
+        }
+        const created = Array.isArray(result.created) ? result.created : [];
+        const skipped = Array.isArray(result.skipped) ? result.skipped : [];
+        console.log('Created files:');
+        if (created.length > 0) {
+          for (const file of created) console.log(`  ${file}`);
+        } else {
+          console.log('  (none)');
+        }
+        console.log('Skipped files:');
+        if (skipped.length > 0) {
+          for (const file of skipped) console.log(`  ${file}`);
+        } else {
+          console.log('  (none)');
+        }
+      }
+      console.log('');
+      console.log('Next steps:');
+      if (folder !== '.') console.log(`  cd ${folder}`);
+      console.log('  1. Edit rattlehub.json (name, version, description, author, repo).');
+      console.log('  2. rattlehub publish --auto --folder .');
+      return 0;
+    }
+
     case 'publish': {
-      // publish defines its own flags; forward raw args (minus --index,
-      // which parseArgs already extracted) to worker 4's module.
-      // Interface: publishEntry(argsArray) -> string (awaited, so an
-      // async implementation also works).
+      // publish defines its own flags; parse raw args (minus --index,
+      // which parseArgs already extracted). --target arrives as a bare
+      // token (its value was consumed by parseArgs) and --force is
+      // forwarded into rest, so both are handled by parseCommandFlags:
+      // --target is unknown here, --force is a boolean flag.
+      const publishArgs = rest.slice(1); // drop the "publish" command itself
+      const flagNames = [
+        'name',
+        'version',
+        'description',
+        'author',
+        'repo',
+        'path',
+        'keywords',
+        'tests',
+        'status',
+        'license',
+        'checksum',
+        'sha256',
+      ];
+      const { values, booleans, positional: publishPositional } = parseCommandFlags(
+        publishArgs,
+        command,
+        new Set([...flagNames, 'folder']),
+        new Set(['auto', 'dry-run', 'force'])
+      );
+      if (publishPositional.length > 0) {
+        throw new UsageError(
+          `Unexpected argument: ${publishPositional[0]}\nRun "rattlehub --help" for usage.`
+        );
+      }
+      const auto = booleans.has('auto');
+      const dryRun = booleans.has('dry-run');
+
+      if (auto || dryRun) {
+        // Lazy require so manual publish and other commands keep
+        // working even while lib/auto-publish.js is not integrated yet.
+        let autoPublish;
+        let tokenFromEnv;
+        try {
+          ({ autoPublish, tokenFromEnv } = require('../lib/auto-publish'));
+        } catch (err) {
+          if (isMissingModule(err, '../lib/auto-publish')) {
+            throw new Error(
+              'Auto-publish is not available in this build: lib/auto-publish.js is missing.'
+            );
+          }
+          throw err;
+        }
+        if (typeof autoPublish !== 'function') {
+          throw new Error(
+            'Auto-publish is not available in this build: lib/auto-publish.js does not export autoPublish.'
+          );
+        }
+        const flags = {};
+        for (const flag of flagNames) {
+          if (values[flag] !== undefined) flags[flag] = values[flag];
+        }
+        if (booleans.has('force')) flags.force = true;
+        const result = await autoPublish({
+          folder: values.folder || '.',
+          flags,
+          token: typeof tokenFromEnv === 'function' ? tokenFromEnv() : process.env.RATTLEHUB_TOKEN,
+          dryRun: !!dryRun,
+        });
+        if (typeof result === 'string' && result) {
+          console.log(result);
+        } else if (result && typeof result === 'object') {
+          const message =
+            typeof result.message === 'string' && result.message ? result.message : '';
+          if (message) console.log(message);
+          if (result.prUrl && !message.includes(String(result.prUrl))) {
+            console.log(`PR: ${result.prUrl}`);
+          }
+        }
+        return 0;
+      }
+
+      if (booleans.has('force')) {
+        throw new UsageError(
+          `Unknown option for "publish": --force (only valid with --auto/--dry-run)\nRun "rattlehub --help" for usage.`
+        );
+      }
+
+      // Manual fallback, unchanged: forward the raw args to
+      // lib/publish.js. Interface: publishEntry(argsArray) -> string
+      // (awaited, so an async implementation also works).
       let publishEntry;
       try {
         ({ publishEntry } = require('../lib/publish'));
@@ -207,7 +435,6 @@ async function run(argv) {
         }
         throw err;
       }
-      const publishArgs = rest.slice(1); // drop the "publish" command itself
       const output = await publishEntry(publishArgs);
       if (typeof output === 'string' && output) console.log(output);
       else if (output && typeof output.message === 'string' && output.message) console.log(output.message);

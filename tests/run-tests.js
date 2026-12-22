@@ -193,7 +193,7 @@ async function main() {
     );
   }
 
-  // (c) list: exactly the 9 packages from index.json are shown.
+  // (c) list: every package from index.json is shown (15 at v0.3.0).
   {
     const packages = indexPackages(index);
     const r = runCli(['list']);
@@ -202,10 +202,11 @@ async function main() {
       .filter(Boolean)
       .filter((name) => !r.output.includes(name));
     report(
-      r.status === 0 && packages.length === 9 && missing.length === 0,
-      '(c) list shows all 9 packages from index.json',
-      packages.length !== 9
-        ? `index.json has ${packages.length} packages, expected 9`
+      r.status === 0 && packages.length > 0 && missing.length === 0,
+      '(c) list shows all packages from index.json',
+      packages.length === 0
+        ? 'index.json has 0 packages'
+
         : r.status !== 0
           ? `exit=${r.status}\n${excerpt(r.output)}`
           : missing.length
@@ -404,6 +405,87 @@ async function main() {
             excerpt(r.output, 20),
           ].filter(Boolean).join('\n')
     );
+  }
+
+  // (m) Auto-publish: init scaffolds a package, dry-run previews the PR
+  //     with no token and no network, missing token errors with
+  //     instructions, duplicate name+version is rejected, and an invalid
+  //     package folder fails validation. All local, no real PR.
+  {
+    const autoDir = `/tmp/rattlehub-test-${process.pid}-auto`;
+    removeDir(autoDir);
+    const pkgDir = path.join(autoDir, 'my-package');
+    const init = runCli(['init', pkgDir, '--name', 'my-package']);
+    const initFiles = ['rattlehub.json', 'src/lib.rs', 'BUILD.bazel', 'README.md', 'examples/basic.rs'];
+    const initMissing = initFiles.filter((f) => !fs.existsSync(path.join(pkgDir, f)));
+    report(
+      init.status === 0 && initMissing.length === 0,
+      '(m1) init scaffolds rattlehub.json + src/lib.rs + BUILD.bazel + README + example',
+      init.status === 0 && initMissing.length === 0
+        ? `created in ${pkgDir}: ${initFiles.join(', ')}`
+        : `exit=${init.status} missing=${initMissing.join(', ')}\n${excerpt(init.output, 15)}`
+    );
+
+    // Give the scaffold a real repo/author so dry-run can build an entry.
+    const manifestPath = path.join(pkgDir, 'rattlehub.json');
+    if (fs.existsSync(manifestPath)) {
+      const m = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      m.author = 'TestAuthor';
+      m.repo = 'https://github.com/TestAuthor/my-package';
+      m.description = 'Test package for auto-publish dry-run';
+      fs.writeFileSync(manifestPath, JSON.stringify(m, null, 2) + '\n');
+    }
+
+    const dry = runCli(['publish', '--dry-run', '--folder', pkgDir]);
+    const dryOk = dry.status === 0 &&
+      /publish\/my-package-0\.1\.0/.test(dry.output) &&
+      /[0-9a-f]{64}/.test(dry.output);
+    report(
+      dryOk,
+      '(m2) publish --dry-run previews entry + branch + checksum, no token/network',
+      dryOk ? excerpt(dry.output, 8) : `exit=${dry.status}\n${excerpt(dry.output, 20)}`
+    );
+
+    const noTokenEnv = { ...process.env };
+    delete noTokenEnv.RATTLEHUB_TOKEN;
+    delete noTokenEnv.GITHUB_TOKEN;
+    const noTok = spawnSync(process.execPath, [CLI, 'publish', '--auto', '--folder', pkgDir], {
+      cwd: ROOT, encoding: 'utf8', timeout: 30000, env: noTokenEnv,
+    });
+    const noTokOut = `${noTok.stdout || ''}\n${noTok.stderr || ''}`;
+    const noTokOk = noTok.status === 1 && /RATTLEHUB_TOKEN/.test(noTokOut) &&
+      /personal-access-tokens/.test(noTokOut);
+    report(
+      noTokOk,
+      '(m3) publish --auto without token errors with PAT instructions, no PR attempted',
+      noTokOk ? excerpt(noTokOut, 6) : `exit=${noTok.status}\n${excerpt(noTokOut, 20)}`
+    );
+
+    // Duplicate name+version + validation errors via lib directly.
+    try {
+      const { planPublish } = require(path.join(ROOT, 'lib', 'auto-publish.js'));
+      const { readManifest, validatePackageFolder } = require(path.join(ROOT, 'lib', 'manifest.js'));
+      const manifest = readManifest(pkgDir);
+      const dupIndex = { packages: [{ name: 'my-package', version: '0.1.0' }] };
+      let dupThrew = false;
+      try { planPublish({ folder: pkgDir, flags: {}, index: dupIndex }); }
+      catch (err) { dupThrew = /already|duplicate/i.test(err.message); }
+      const badDir = path.join(autoDir, 'bad');
+      fs.mkdirSync(badDir, { recursive: true });
+      const validation = validatePackageFolder(badDir);
+      const libOk = manifest && manifest.name === 'my-package' && dupThrew &&
+        validation.ok === false && validation.errors.length >= 3;
+      report(
+        libOk,
+        '(m4) manifest parse + duplicate name+version rejected + invalid folder validation errors',
+        libOk
+          ? `manifest name=${manifest.name}; duplicate rejected; validation errors=${validation.errors.length}`
+          : `manifest=${JSON.stringify(manifest)} dupThrew=${dupThrew} validation=${JSON.stringify(validation)}`
+      );
+    } catch (err) {
+      report(false, '(m4) manifest parse + duplicate + validation (lib direct)', err.stack || err.message);
+    }
+    removeDir(autoDir);
   }
 
   return finish();
