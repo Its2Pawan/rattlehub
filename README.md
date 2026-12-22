@@ -12,7 +12,8 @@ one plain `index.json` file, and a small CLI lets you search, inspect and
 install them straight from GitHub. No account, no server to run: the index
 is the registry.
 
-> **Unofficial — please read.** RattleHub is a community project by
+> **Unofficial, not affiliated with Anthropic — please read.** RattleHub
+> is a community project by
 > [Its2Pawan](https://github.com/Its2Pawan). It is **not affiliated with,
 > endorsed by, or supported by Anthropic**. Rattle itself is a research
 > preview, so its language and standard library can change at any time.
@@ -227,6 +228,7 @@ Rattle is a research preview.
 Made by **Its2Pawan**:
 
 - GitHub: [github.com/Its2Pawan](https://github.com/Its2Pawan)
+- HQ: [its2pawan.github.io/its2pawan-hq](https://its2pawan.github.io/its2pawan-hq/)
 - Website: [its2pawan.us.ci](https://its2pawan.us.ci)
 - Sponsor: [github.com/sponsors/ALLAY-XD-20](https://github.com/sponsors/ALLAY-XD-20)
 
