@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RattleHub — Unofficial Package Registry for the Rattle Language</title>
-  <meta name="description" content="RattleHub is an unofficial, community package registry for the Rattle language by Its2Pawan. Search, inspect and install Rattle libraries from a plain index.json. Not affiliated with Anthropic.">
+  <meta name="description" content="RattleHub: unofficial Rattle package registry by Its2Pawan. Search and install Rattle libraries in one command. Not affiliated with Anthropic.">
   <meta name="author" content="Its2Pawan">
-  <meta name="keywords" content="Rattle, RattleHub, package registry, rattle-json, rattle-http, rattle-websocket, rattle-discord, Its2Pawan">
+  <meta name="keywords" content="Rattle, RattleHub, package registry, rattle-json, rattle-http, rattle-websocket, rattle-discord, rattle-lavalink, rattle-queue, rattle-sha256, rattle-redis, Its2Pawan">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0E1116">
   <meta name="color-scheme" content="dark">
@@ -22,11 +22,11 @@
   <meta name="twitter:title" content="RattleHub — Unofficial Package Registry for Rattle">
   <meta name="twitter:description" content="Search and install community Rattle libraries. Unofficial, by Its2Pawan. Not affiliated with Anthropic.">
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230E1116'/%3E%3Ctext x='50' y='68' font-size='58' font-family='monospace' font-weight='bold' fill='%23F97316' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230E1116'/%3E%3Ctext x='50' y='68' font-size='58' font-family='monospace' font-weight='bold' fill='%23F97316' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -35,7 +35,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="./" aria-label="RattleHub home">
+      <a class="logo" href="./" aria-label="RattleHub home (unofficial)">
         <span class="logo-mark" aria-hidden="true">R</span>
         <span class="logo-text">RattleHub</span>
         <span class="badge badge-unofficial">Unofficial</span>
@@ -45,13 +45,14 @@
           <li><a href="#packages">Packages</a></li>
           <li><a href="#install">Install</a></li>
           <li><a href="#publish">Publish</a></li>
+          <li><a href="#guide">Guide</a></li>
           <li><a href="https://github.com/Its2Pawan/rattle-registry" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- Hero -->
     <section class="hero" aria-labelledby="hero-heading">
       <div class="container">
@@ -67,9 +68,10 @@
         <form class="search-form" role="search" action="#packages" method="get">
           <label class="visually-hidden" for="search">Search packages by name, description or keyword</label>
           <input id="search" name="q" type="search" autocomplete="off" spellcheck="false"
-                 placeholder="Search packages — try &quot;json&quot;, &quot;http&quot; or &quot;discord&quot;"
+                 placeholder="Search packages — json, http, discord…" aria-controls="packages-grid"
                  aria-describedby="search-hint">
           <p id="search-hint" class="search-hint">Search filters the package list below as you type.</p>
+          <button type="button" id="search-clear" class="btn btn-ghost search-clear" hidden>Clear search</button>
         </form>
 
         <div class="command-line">
@@ -78,18 +80,23 @@
                   aria-label="Copy install command">Copy</button>
         </div>
 
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#packages">Browse packages</a>
+          <a class="btn btn-ghost" href="#install">Install guide</a>
+          <a class="btn btn-ghost" href="#guide">Make your own</a>
+        </div>
         <dl class="stats" aria-label="Registry statistics, loaded from index.json">
           <div class="stat">
             <dt>Packages</dt>
-            <dd id="stat-packages">—</dd>
+            <dd id="stat-packages">15</dd>
           </div>
           <div class="stat">
             <dt>Tests</dt>
-            <dd id="stat-tests">—</dd>
+            <dd id="stat-tests">362</dd>
           </div>
           <div class="stat">
             <dt>Latest version</dt>
-            <dd id="stat-version">—</dd>
+            <dd id="stat-version">v0.3.0</dd>
           </div>
         </dl>
         <p class="stats-note">Stats load live from <code>index.json</code>. Test counts are library-logic tests (run with <code>rustc</code>), not Rattle-compiler verification.</p>
@@ -103,8 +110,35 @@
         <p class="section-sub">Every entry below comes straight from <code>index.json</code> in the
           <a href="https://github.com/Its2Pawan/rattle-registry" target="_blank" rel="noopener noreferrer">rattle-registry</a>
           repository. Select a package for its install commands and checksum.</p>
+        <div class="packages-controls">
+          <div class="control">
+            <label for="sort">Sort by</label>
+            <select id="sort">
+              <option value="name">Name (A–Z)</option>
+              <option value="tests">Most tests</option>
+              <option value="version">Version (newest)</option>
+            </select>
+          </div>
+          <div class="control">
+            <label for="filter-status">Status</label>
+            <select id="filter-status">
+              <option value="all">All packages</option>
+              <option value="tested">Tested</option>
+              <option value="design-only">Design-only</option>
+            </select>
+          </div>
+        </div>
         <p id="packages-status" class="packages-status" role="status" aria-live="polite">Loading packages from index.json…</p>
-        <div id="packages-grid" class="packages-grid"></div>
+        <div class="status-chips" role="group" aria-label="Filter by status">
+          <button type="button" class="chip filter-chip active" data-status="all" aria-pressed="true">All</button>
+          <button type="button" class="chip filter-chip" data-status="tested" aria-pressed="false">Tested</button>
+          <button type="button" class="chip filter-chip" data-status="design-only" aria-pressed="false">Design-only</button>
+        </div>
+        <div id="packages-grid" class="packages-grid" aria-busy="true">
+          <div class="package-card skeleton" aria-hidden="true"><div class="sk-line sk-title"></div><div class="sk-line"></div><div class="sk-line sk-short"></div><div class="sk-line sk-cmd"></div></div>
+          <div class="package-card skeleton" aria-hidden="true"><div class="sk-line sk-title"></div><div class="sk-line"></div><div class="sk-line sk-short"></div><div class="sk-line sk-cmd"></div></div>
+          <div class="package-card skeleton" aria-hidden="true"><div class="sk-line sk-title"></div><div class="sk-line"></div><div class="sk-line sk-short"></div><div class="sk-line sk-cmd"></div></div>
+        </div>
         <noscript>
           <p class="noscript-note">JavaScript is off, so the package list cannot load here.
             Browse <a href="https://github.com/Its2Pawan/rattle-registry/blob/main/index.json">index.json on GitHub</a>
@@ -114,14 +148,8 @@
     </section>
 
     <!-- Package detail (filled by app.js) -->
-    <section id="detail" class="section detail" aria-labelledby="detail-heading" hidden>
-      <div class="container">
-        <div class="detail-header">
-          <h2 id="detail-heading">Package details</h2>
-          <button type="button" id="detail-close" class="btn btn-ghost" aria-label="Close package details">Close</button>
-        </div>
-        <div id="detail-content"></div>
-      </div>
+    <section id="detail" class="detail" aria-label="Package details" hidden>
+      <div id="detail-content"></div>
     </section>
 
     <!-- Install -->
@@ -150,10 +178,14 @@
 
           <article class="install-card" aria-labelledby="install-pip-heading">
             <h3 id="install-pip-heading">2 · pip</h3>
-            <p>Install the libraries repository directly from GitHub with pip, if your toolchain already pulls sources that way.</p>
+            <p>Install the libraries package from GitHub with pip, then copy out just the library you want. The pip step installs the whole collection; the second command picks one library.</p>
             <div class="command-line">
               <code id="install-pip-command">pip install git+https://github.com/Its2Pawan/rattle-libraries</code>
               <button type="button" class="copy-btn" data-copy-target="install-pip-command" aria-label="Copy pip install command">Copy</button>
+            </div>
+            <div class="command-line">
+              <code id="install-pip-lib">rattle-libs install --lib rattle-json</code>
+              <button type="button" class="copy-btn" data-copy-target="install-pip-lib" aria-label="Copy rattle-libs install command">Copy</button>
             </div>
           </article>
 
@@ -164,8 +196,23 @@
               <code id="install-bazel-command">@rattle_libraries//rattle-json:rattle-json</code>
               <button type="button" class="copy-btn" data-copy-target="install-bazel-command" aria-label="Copy Bazel dependency label">Copy</button>
             </div>
-            <p class="card-note">Each package's detail view shows its own label, e.g. <code>@rattle_libraries//rattle-http:rattle-http</code>.</p>
+            <p class="card-note">Each package's detail view shows its own label, e.g. <code>@rattle_libraries//rattle-http:rattle-http</code>. You must declare the <code>rattle_libraries</code> repository in your Bazel workspace first — the exact <code>git_override</code> setup is in <a href="https://github.com/Its2Pawan/rattle-libraries/blob/main/docs/INSTALL.md" target="_blank" rel="noopener noreferrer">docs/INSTALL.md</a>. This route is not yet verified with the Rattle compiler.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guide -->
+    <section id="guide" class="section" aria-labelledby="guide-heading">
+      <div class="container">
+        <h2 id="guide-heading">Make your own package</h2>
+        <p class="section-sub">New to Rattle packages? The full guide walks through folder layout
+          (<code>src/lib.rs</code>, <code>BUILD.bazel</code>, README, examples), writing and running tests,
+          honest status labelling, and publishing to this registry.</p>
+        <div class="guide-actions">
+          <a class="btn btn-primary" href="https://github.com/Its2Pawan/rattle-libraries/blob/main/docs/PACKAGE-GUIDE.md" target="_blank" rel="noopener noreferrer">Read the package guide</a>
+          <a class="btn btn-ghost" href="https://github.com/Its2Pawan/rattle-libraries/tree/main/template" target="_blank" rel="noopener noreferrer">Starter template</a>
+          <a class="btn btn-ghost" href="https://github.com/Its2Pawan/rattle-libraries/blob/main/docs/PUBLISHING.md" target="_blank" rel="noopener noreferrer">Publishing checklist</a>
         </div>
       </div>
     </section>
@@ -181,46 +228,47 @@
           After review and merge, your package appears in search, list and install for everyone.
         </p>
 
+        <p class="form-note">Fields marked * are required.</p>
         <form id="publish-form" class="publish-form" novalidate>
           <div class="form-grid">
             <div class="field">
-              <label for="pub-name">Package name</label>
+              <label for="pub-name">Package name *</label>
               <input id="pub-name" name="name" type="text" required autocomplete="off" spellcheck="false"
                      pattern="[a-z0-9][a-z0-9-]*" placeholder="rattle-json"
                      aria-describedby="pub-name-hint">
               <p id="pub-name-hint" class="field-hint">Lowercase letters, digits and hyphens.</p>
             </div>
             <div class="field">
-              <label for="pub-version">Version</label>
+              <label for="pub-version">Version *</label>
               <input id="pub-version" name="version" type="text" required autocomplete="off" spellcheck="false"
                      placeholder="0.1.0" aria-describedby="pub-version-hint">
               <p id="pub-version-hint" class="field-hint">Semver, e.g. 0.1.0.</p>
             </div>
             <div class="field field-wide">
-              <label for="pub-description">Description</label>
+              <label for="pub-description">Description *</label>
               <input id="pub-description" name="description" type="text" required autocomplete="off"
                      placeholder="Dependency-free JSON parser and serializer for Rattle">
             </div>
             <div class="field">
-              <label for="pub-author">Author</label>
+              <label for="pub-author">Author *</label>
               <input id="pub-author" name="author" type="text" required autocomplete="off" placeholder="Its2Pawan">
             </div>
             <div class="field">
-              <label for="pub-repo">Repository URL</label>
+              <label for="pub-repo">Repository URL *</label>
               <input id="pub-repo" name="repo" type="url" required autocomplete="off" spellcheck="false"
                      placeholder="https://github.com/Its2Pawan/rattle-libraries"
                      aria-describedby="pub-repo-hint">
               <p id="pub-repo-hint" class="field-hint">Only https://github.com/&lt;owner&gt;/&lt;repo&gt; URLs are accepted.</p>
             </div>
             <div class="field">
-              <label for="pub-path">Path in repo</label>
+              <label for="pub-path">Path in repo *</label>
               <input id="pub-path" name="path" type="text" required autocomplete="off" spellcheck="false"
                      placeholder="rattle-json" aria-describedby="pub-path-hint">
               <p id="pub-path-hint" class="field-hint">Subfolder holding the package, or . for the repo root.</p>
             </div>
             <div class="field">
-              <label for="pub-keywords">Keywords</label>
-              <input id="pub-keywords" name="keywords" type="text" autocomplete="off" spellcheck="false"
+              <label for="pub-keywords">Keywords *</label>
+              <input id="pub-keywords" name="keywords" type="text" required autocomplete="off" spellcheck="false"
                      placeholder="json, parser, serializer" aria-describedby="pub-keywords-hint">
               <p id="pub-keywords-hint" class="field-hint">Comma-separated, lowercase.</p>
             </div>
@@ -232,11 +280,11 @@
             </div>
             <div class="field">
               <label for="pub-status">Status</label>
-              <select id="pub-status" name="status">
+              <select id="pub-status" name="status" aria-describedby="pub-status-hint">
                 <option value="tested">tested</option>
                 <option value="design-only">design-only</option>
               </select>
-              <p class="field-hint">Design or interface with no real implementation yet? Choose design-only.</p>
+              <p id="pub-status-hint" class="field-hint">Design or interface with no real implementation yet? Choose design-only.</p>
             </div>
             <div class="field">
               <label for="pub-license">License</label>
@@ -317,10 +365,13 @@
           <li><a href="https://its2pawan.us.ci" target="_blank" rel="noopener noreferrer">its2pawan.us.ci</a></li>
           <li><a href="https://github.com/Its2Pawan/rattle-libraries" target="_blank" rel="noopener noreferrer">rattle-libraries</a></li>
           <li><a href="https://github.com/Its2Pawan/rattle-registry" target="_blank" rel="noopener noreferrer">rattle-registry</a></li>
+          <li><a href="https://github.com/Its2Pawan/rattle-libraries/blob/main/docs/PACKAGE-GUIDE.md" target="_blank" rel="noopener noreferrer">Package guide</a></li>
+          <li><a href="https://github.com/sponsors/ALLAY-XD-20" target="_blank" rel="noopener noreferrer">Sponsor</a></li>
         </ul>
       </nav>
       <p class="footer-meta">Made by Its2Pawan · MIT License</p>
     </div>
   </footer>
+  <p id="copy-status" class="visually-hidden" role="status" aria-live="polite"></p>
 </body>
 </html>

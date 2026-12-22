@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var state = { packages: [], index: null, lastFocused: null };
+  var state = { packages: [], index: null, lastFocused: null, loaded: false, loadError: '' };
 
   /* ---------- small helpers ---------- */
 
@@ -60,26 +60,35 @@
     ta.value = text;
     ta.setAttribute('readonly', '');
     ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
     ta.style.opacity = '0';
+    ta.setAttribute('aria-hidden', 'true');
     document.body.appendChild(ta);
     ta.select();
     var ok = false;
+    try { ta.setSelectionRange(0, text.length); } catch (e) { /* older browsers */ }
     try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
     document.body.removeChild(ta);
     return ok;
   }
 
   function copyText(text, button) {
-    var original = button ? button.textContent : '';
+    if (button && !button.dataset.label) button.dataset.label = button.textContent;
     function feedback(ok) {
+      var live = byId('copy-status');
+      if (live) live.textContent = ok ? 'Copied to clipboard' : 'Copy failed';
       if (!button) return;
+      clearTimeout(button._copyTimer);
       button.textContent = ok ? 'Copied' : 'Copy failed';
-      button.classList.add(ok ? 'copied' : 'copy-failed');
-      setTimeout(function () {
-        button.textContent = original || 'Copy';
+      button.classList.toggle('copied', ok);
+      button.classList.toggle('copy-failed', !ok);
+      button._copyTimer = setTimeout(function () {
+        button.textContent = button.dataset.label || 'Copy';
         button.classList.remove('copied');
         button.classList.remove('copy-failed');
       }, 1600);
+      if (document.activeElement === document.body) button.focus();
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(
@@ -122,7 +131,6 @@
       wrap.appendChild(el('span', 'badge badge-design badge-design-only design-only-badge',
         'design-only · ' + tests + (tests === 1 ? ' test' : ' tests')));
     }
-    wrap.appendChild(el('span', 'badge badge-status status', str(pkg.status, 'unknown')));
     return wrap;
   }
 
@@ -130,7 +138,19 @@
     var wrap = el('div', 'keywords chips tags');
     var keywords = Array.isArray(pkg && pkg.keywords) ? pkg.keywords : [];
     keywords.forEach(function (keyword) {
-      wrap.appendChild(el('span', 'chip keyword tag', keyword));
+      var chip = el('button', 'keyword tag keyword-btn', keyword);
+      chip.type = 'button';
+      chip.setAttribute('aria-label', 'Filter packages by keyword ' + keyword);
+      chip.addEventListener('click', function (event) {
+        event.stopPropagation();
+        var input = byId('search');
+        if (input) input.value = keyword;
+        closeDetail();
+        applyView();
+        var grid = gridEl();
+        if (grid) grid.scrollIntoView({ block: 'start' });
+      });
+      wrap.appendChild(chip);
     });
     return wrap;
   }
@@ -139,12 +159,18 @@
 
   function packageCard(pkg) {
     var card = el('article', 'package-card card');
-    card.tabIndex = 0;
-    card.setAttribute('role', 'button');
-    card.setAttribute('aria-label', 'View details for ' + str(pkg.name, 'package'));
 
     var head = el('div', 'package-head card-head card-top');
-    head.appendChild(el('h3', 'package-name name', str(pkg.name, '(unnamed)')));
+    var titleBtn = el('button', 'card-open', str(pkg.name, '(unnamed)'));
+    titleBtn.type = 'button';
+    titleBtn.setAttribute('aria-label', 'View details for ' + str(pkg.name, 'package'));
+    titleBtn.addEventListener('click', function (event) {
+      event.stopPropagation();
+      openDetail(pkg, titleBtn);
+    });
+    var h3 = el('h3', 'package-name name');
+    h3.appendChild(titleBtn);
+    head.appendChild(h3);
     head.appendChild(el('span', 'package-version version', 'v' + str(pkg.version, '0.0.0')));
     card.appendChild(head);
 
@@ -160,12 +186,9 @@
 
     card.appendChild(installRow('', installCmd(pkg, 'npx')));
 
-    card.addEventListener('click', function () { openDetail(pkg, card); });
-    card.addEventListener('keydown', function (event) {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        openDetail(pkg, card);
-      }
+    card.addEventListener('click', function (event) {
+      if (event.target.closest('button, a')) return;
+      openDetail(pkg, titleBtn);
     });
     return card;
   }
@@ -185,10 +208,23 @@
       ? 'Showing ' + list.length + ' of ' + state.packages.length + ' packages from index.json.'
       : '');
     if (!list.length) {
-      grid.appendChild(el('p', 'empty-state empty no-results',
-        state.packages.length
-          ? 'No packages match your search.'
-          : 'No packages in the registry yet.'));
+      var box = el('div', 'empty-state empty no-results');
+      var q = (byId('search') || {}).value || '';
+      box.appendChild(el('p', '', state.packages.length
+        ? 'No packages match "' + q.trim() + '".'
+        : 'No packages in the registry yet.'));
+      if (state.packages.length) {
+        var clear = el('button', 'btn btn-ghost', 'Clear search and filters');
+        clear.type = 'button';
+        clear.addEventListener('click', function () {
+          var input = byId('search'); if (input) input.value = '';
+          var st = byId('filter-status'); if (st) st.value = 'all';
+          applyView();
+          if (input) input.focus();
+        });
+        box.appendChild(clear);
+      }
+      grid.appendChild(box);
       return;
     }
     list.forEach(function (pkg) { grid.appendChild(packageCard(pkg)); });
@@ -214,7 +250,9 @@
     };
     set('stat-packages', String(count));
     set('stat-tests', String(tests));
-    set('stat-version', maxVersion || '—');
+    var indexVersion = state.index && state.index.version ? String(state.index.version) : '';
+    var latest = indexVersion || maxVersion;
+    set('stat-version', latest ? 'v' + latest.replace(/^v/i, '') : '—');
   }
 
   function renderError(message) {
@@ -228,7 +266,7 @@
       errorBox.hidden = false;
       errorBox.classList.remove('hidden');
     }
-    setPackagesStatus(message);
+    setPackagesStatus('Failed to load packages.');
     var grid = gridEl();
     if (grid) {
       grid.textContent = '';
@@ -236,8 +274,12 @@
       box.setAttribute('role', 'alert');
       box.appendChild(el('p', 'error-message', message));
       box.appendChild(el('p', 'error-hint',
-        'Check that index.json sits next to this page, then reload. ' +
+        'Check that index.json sits next to this page, then retry. ' +
         'Opening the page as a local file:// URL can also block the fetch — serve it over HTTP.'));
+      var retry = el('button', 'btn btn-primary', 'Retry');
+      retry.type = 'button';
+      retry.addEventListener('click', function () { loadIndex(); });
+      box.appendChild(retry);
       grid.appendChild(box);
     }
   }
@@ -248,6 +290,7 @@
     if (!query) return true;
     var haystack = [
       str(pkg.name), str(pkg.description), str(pkg.author), str(pkg.status),
+      str(pkg.version), str(pkg.license), str(pkg.path),
       (Array.isArray(pkg.keywords) ? pkg.keywords.join(' ') : '')
     ].join(' ').toLowerCase();
     return query.toLowerCase().split(/\s+/).filter(Boolean).every(function (word) {
@@ -255,13 +298,71 @@
     });
   }
 
+  function syncStatusChips() {
+    var status = (byId('filter-status') || {}).value || 'all';
+    document.querySelectorAll('.filter-chip').forEach(function (chip) {
+      var on = chip.getAttribute('data-status') === status;
+      chip.classList.toggle('active', on);
+      chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function applyView() {
+    if (!state.loaded) return;
+    var q = ((byId('search') || {}).value || '').trim();
+    var sort = (byId('sort') || {}).value || 'name';
+    var status = (byId('filter-status') || {}).value || 'all';
+    var list = state.packages.filter(function (pkg) {
+      return matches(pkg, q) && (status === 'all' || str(pkg.status) === status);
+    });
+    list.sort(function (a, b) {
+      if (sort === 'tests') return (Number(b.tests) || 0) - (Number(a.tests) || 0);
+      if (sort === 'version') return compareVersions(b.version, a.version);
+      return String(a.name).localeCompare(String(b.name));
+    });
+    renderPackages(list);
+  }
+
   function wireSearch() {
     var input = byId('search');
-    if (!input) return;
-    input.addEventListener('input', function () {
-      var query = input.value.trim();
-      renderPackages(state.packages.filter(function (pkg) { return matches(pkg, query); }));
+    if (input) {
+      var form = input.closest ? input.closest('form') : null;
+      if (form) form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        applyView();
+        var grid = gridEl();
+        if (grid) grid.scrollIntoView({ block: 'start' });
+      });
+      var timer = null;
+      input.addEventListener('input', function () {
+        clearTimeout(timer);
+        timer = setTimeout(applyView, 150);
+      });
+    }
+    ['sort', 'filter-status'].forEach(function (id) {
+      var node = byId(id);
+      if (node) node.addEventListener('change', function () { syncStatusChips(); applyView(); });
     });
+    document.querySelectorAll('.filter-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var sel = byId('filter-status');
+        if (sel) sel.value = chip.getAttribute('data-status') || 'all';
+        syncStatusChips();
+        applyView();
+      });
+    });
+    var clearBtn = byId('search-clear');
+    if (clearBtn && input) {
+      var toggleClear = function () { clearBtn.hidden = !input.value; };
+      input.addEventListener('input', toggleClear);
+      toggleClear();
+      clearBtn.addEventListener('click', function () {
+        input.value = '';
+        toggleClear();
+        applyView();
+        input.focus();
+      });
+    }
   }
 
   /* ---------- detail modal ---------- */
@@ -297,16 +398,19 @@
     var content = el('div', 'detail-content modal-content detail-panel');
     content.setAttribute('role', 'dialog');
     content.setAttribute('aria-modal', 'true');
-    content.setAttribute('aria-label', str(pkg.name, 'Package') + ' details');
+    content.setAttribute('aria-labelledby', 'detail-title');
+    content.tabIndex = -1;
 
     var close = el('button', 'detail-close modal-close close-btn', '×');
     close.type = 'button';
     close.setAttribute('aria-label', 'Close details');
     close.addEventListener('click', closeDetail);
-    if (!byId('detail-close')) content.appendChild(close);
+    content.appendChild(close);
 
     var head = el('div', 'package-head card-head');
-    head.appendChild(el('h2', 'package-name name', str(pkg.name, '(unnamed)')));
+    var title = el('h2', 'package-name name', str(pkg.name, '(unnamed)'));
+    title.id = 'detail-title';
+    head.appendChild(title);
     head.appendChild(el('span', 'package-version version', 'v' + str(pkg.version, '0.0.0')));
     content.appendChild(head);
     content.appendChild(el('p', 'package-description description desc', str(pkg.description)));
@@ -334,21 +438,23 @@
     modal.classList.add('open');
     modal.classList.add('visible');
     modal.setAttribute('aria-hidden', 'false');
-    if (modal.scrollIntoView) {
-      try { modal.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* older browsers */ }
-    }
-    (byId('detail-close') || close).focus();
+    document.body.classList.add('modal-open');
+    document.querySelectorAll('header, main > section:not(#detail), footer').forEach(function (n) { n.inert = true; });
+    close.focus({ preventScroll: true });
   }
 
   function closeDetail() {
     var modal = byId('detail');
     if (!modal) return;
+    document.querySelectorAll('header, main > section:not(#detail), footer').forEach(function (n) { n.inert = false; });
+    document.body.classList.remove('modal-open');
+    if (state.lastFocused && document.contains(state.lastFocused)) state.lastFocused.focus();
+    else { var s = byId('search'); if (s) s.focus(); }
     modal.classList.remove('open');
     modal.classList.remove('visible');
     modal.classList.add('hidden');
     modal.hidden = true;
     modal.setAttribute('aria-hidden', 'true');
-    if (state.lastFocused && state.lastFocused.focus) state.lastFocused.focus();
   }
 
   function wireDetail() {
@@ -360,12 +466,17 @@
       modal.setAttribute('aria-hidden', 'true');
     }
     modal.addEventListener('click', function (event) {
-      if (event.target === modal) closeDetail(); /* overlay click */
+      if (!event.target.closest('.detail-panel')) closeDetail();
     });
-    var pageClose = byId('detail-close');
-    if (pageClose) pageClose.addEventListener('click', closeDetail);
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && !modal.hidden) closeDetail();
+      if (modal.hidden) return;
+      if (event.key === 'Escape') { closeDetail(); return; }
+      if (event.key !== 'Tab') return;
+      var f = modal.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     });
   }
 
@@ -401,6 +512,7 @@
     box.classList.toggle('success', errors.length === 0);
     box.classList.toggle('form-ok', errors.length === 0);
     if (errors.length) {
+      box.setAttribute('role', 'alert');
       var list = el('ul', 'validation-errors');
       errors.forEach(function (err) { list.appendChild(el('li', '', err)); });
       box.appendChild(list);
@@ -440,6 +552,10 @@
       copyBtn.addEventListener('click', function (event) {
         event.preventDefault();
         var text = output ? output.value : '';
+        if (/"sha256":\s*""/.test(text)) {
+          showPublishMessages(form, ['sha256 is still empty — run the publish CLI below so the checksum is computed, then copy.']);
+          return;
+        }
         if (!text.trim()) {
           showPublishMessages(form, ['Nothing to copy yet — fill the form and generate the entry first.']);
           return;
@@ -449,6 +565,12 @@
     }
 
     if (!form) return;
+    form.addEventListener('input', function () {
+      if (output && output.value) {
+        output.value = '';
+        showPublishMessages(form, [], 'Form changed — generate again to refresh the entry.');
+      }
+    });
     form.addEventListener('submit', function (event) {
       event.preventDefault();
 
@@ -456,11 +578,12 @@
       var version = fieldValue(form, 'version');
       var description = fieldValue(form, 'description');
       var author = fieldValue(form, 'author');
-      var repo = fieldValue(form, 'repo').replace(/\.git$/, '').replace(/\/$/, '');
+      var repo = fieldValue(form, 'repo').replace(/\/+$/, '').replace(/\.git$/, '');
       var path = fieldValue(form, 'path') || name;
       var keywords = fieldValue(form, 'keywords')
         .split(/[,\s]+/).map(function (k) { return k.trim().toLowerCase(); })
-        .filter(Boolean);
+        .filter(Boolean)
+        .filter(function (k, i, arr) { return arr.indexOf(k) === i; });
       var testsRaw = fieldValue(form, 'tests');
       var tests = testsRaw === '' ? 0 : Number(testsRaw);
       var status = (fieldValue(form, 'status') || 'design-only').toLowerCase();
@@ -468,7 +591,7 @@
 
       var errors = [];
       if (!name) errors.push('Name is required.');
-      else if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) {
+      else if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) {
         errors.push('Name must be lowercase letters, digits and hyphens (e.g. rattle-json).');
       }
       if (!version) errors.push('Version is required.');
@@ -478,15 +601,24 @@
       if (!description) errors.push('Description is required.');
       if (!author) errors.push('Author is required.');
       if (!repo) errors.push('Repo is required.');
-      else if (!/^https:\/\/github\.com\/[^/\s]+\/[^/\s]+$/.test(repo)) {
+      else if (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(repo)) {
         errors.push('Repo must look like https://github.com/<owner>/<repo>.');
       }
       if (!path) errors.push('Path is required (subfolder in the repo, or . for the root).');
-      else if (path.indexOf('..') !== -1 || path.charAt(0) === '/') {
+      else if (path.indexOf('..') !== -1 || path.charAt(0) === '/' || !/^[A-Za-z0-9._\/-]+$/.test(path) || path.indexOf('//') !== -1) {
         errors.push('Path must be a relative folder inside the repo (no .. or leading /).');
       }
       if (!keywords.length) errors.push('Add at least one keyword (comma separated).');
-      if (testsRaw !== '' && (!Number.isInteger(tests) || tests < 0)) {
+      else if (keywords.some(function (k) { return !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(k); })) {
+        errors.push('Keywords must be lowercase letters, digits and hyphens.');
+      }
+      if (name && state.packages.some(function (p) { return p.name === name; })) {
+        errors.push('"' + name + '" already exists in the registry — pick another name, or bump its version in a PR.');
+      }
+      if (license && !/^[A-Za-z0-9.+-]+$/.test(license)) {
+        errors.push('License must be an SPDX-style id, e.g. MIT or Apache-2.0.');
+      }
+      if (testsRaw !== '' && (!Number.isInteger(tests) || tests < 0 || tests > 100000)) {
         errors.push('Tests must be a whole number, 0 or more.');
       }
       if (status !== 'tested' && status !== 'design-only') {
@@ -499,6 +631,19 @@
       if (errors.length) {
         showPublishMessages(form, errors);
         if (output) output.value = '';
+        var firstBad = form.querySelector('[required]');
+        form.querySelectorAll('input, select, textarea').forEach(function (n) {
+          n.removeAttribute('aria-invalid');
+        });
+        var checks = [
+          ['pub-name', !name || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)],
+          ['pub-version', !version], ['pub-description', !description],
+          ['pub-author', !author], ['pub-repo', !repo], ['pub-keywords', !keywords.length]
+        ];
+        for (var i = 0; i < checks.length; i++) {
+          if (checks[i][1]) { firstBad = byId(checks[i][0]) || firstBad; break; }
+        }
+        if (firstBad) { firstBad.setAttribute('aria-invalid', 'true'); firstBad.focus(); }
         return;
       }
 
@@ -546,7 +691,47 @@
 
   /* ---------- boot ---------- */
 
+  function loadIndex() {
+    state.loaded = false;
+    state.loadError = '';
+    setPackagesStatus('Loading packages from index.json…');
+    var grid = gridEl();
+    if (grid) grid.setAttribute('aria-busy', 'true');
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
+    fetch('index.json', { cache: 'no-cache', signal: ctrl ? ctrl.signal : undefined })
+      .then(function (response) {
+        if (timer) clearTimeout(timer);
+        if (!response.ok) throw new Error('index.json returned HTTP ' + response.status);
+        return response.json();
+      })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.packages)) {
+          throw new Error('index.json has no "packages" array');
+        }
+        state.index = data;
+        state.packages = data.packages.filter(function (p) {
+          return p && typeof p === 'object' && p.name;
+        });
+        state.loaded = true;
+        if (grid) grid.removeAttribute('aria-busy');
+        renderStats();
+        applyView();
+      })
+      .catch(function (error) {
+        if (timer) clearTimeout(timer);
+        if (grid) grid.removeAttribute('aria-busy');
+        state.loadError = error && error.message ? error.message : 'Network or parse error.';
+        renderError('Could not load the package index (index.json). ' + state.loadError);
+      });
+  }
+
   function init() {
+    try {
+      var q = new URLSearchParams(location.search).get('q');
+      var searchInput = byId('search');
+      if (q && searchInput) searchInput.value = q;
+    } catch (e) { /* older browsers */ }
     wireSearch();
     wireDetail();
     wirePublish();
@@ -557,23 +742,7 @@
       grid.appendChild(el('p', 'loading-state', 'Loading packages…'));
     }
 
-    fetch('index.json')
-      .then(function (response) {
-        if (!response.ok) throw new Error('index.json returned HTTP ' + response.status);
-        return response.json();
-      })
-      .then(function (data) {
-        state.index = data || {};
-        state.packages = Array.isArray(data && data.packages) ? data.packages : [];
-        renderStats();
-        var input = byId('search');
-        var query = input ? input.value.trim() : '';
-        renderPackages(state.packages.filter(function (pkg) { return matches(pkg, query); }));
-      })
-      .catch(function (error) {
-        renderError('Could not load the package index (index.json). ' +
-          (error && error.message ? error.message : 'Network or parse error.'));
-      });
+    loadIndex();
   }
 
   if (document.readyState === 'loading') {

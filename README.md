@@ -1,7 +1,7 @@
 # RattleHub
 
 ![Status](https://img.shields.io/badge/status-unofficial%20community%20registry-orange)
-![Version](https://img.shields.io/badge/version-0.2.0-blue)
+![Version](https://img.shields.io/badge/version-0.3.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Author](https://img.shields.io/badge/author-Its2Pawan-purple)
 
@@ -55,13 +55,15 @@ project. It does not run any code from the package.
 
 ## Packages
 
-All nine packages currently live in
-[Its2Pawan/rattle-libraries](https://github.com/Its2Pawan/rattle-libraries)
-— the original five at version 0.1.0, and `rattle-lavalink`,
-`rattle-queue`, `rattle-config` and `rattle-logging` at version 0.2.0.
-"Tests" is the number of `rustc` tests for the library
-logic — again, **not** Rattle-compiler verification. Together the nine
-packages carry 244 tests.
+All fifteen packages currently live in
+[Its2Pawan/rattle-libraries](https://github.com/Its2Pawan/rattle-libraries),
+all at version 0.3.0. "Tests" is the number of `rustc` tests for the
+library logic — again, **not** Rattle-compiler verification. Together
+the fifteen packages carry 362 tests.
+
+New package banana hai? [PACKAGE-GUIDE](https://github.com/Its2Pawan/rattle-libraries/blob/main/docs/PACKAGE-GUIDE.md)
+padho — folder layout, tests, honest status labelling aur publishing,
+sab step by step.
 
 | Package | Description | Tests | Status |
 |---|---|---:|---|
@@ -73,6 +75,12 @@ packages carry 244 tests.
 | `rattle-queue` | Music queue core with loop, shuffle, skip and progress formatting | 29 | tested |
 | `rattle-config` | .env parser with typed getters and secret masking | 31 | tested |
 | `rattle-logging` | Leveled logger core with structured output | 30 | tested |
+| `rattle-sha256` | SHA-256 hash (FIPS 180-4), streaming + hex | 12 | tested |
+| `rattle-uuid` | UUID v4 generate, parse, validate | 15 | tested |
+| `rattle-cache` | LRU cache with per-entry TTL and stats | 18 | tested |
+| `rattle-retry` | Retry policy: exponential backoff, jitter, deadline | 24 | tested |
+| `rattle-redis` | Redis RESP2 protocol encoder + parser | 26 | tested |
+| `rattle-discord-commands` | Discord slash command + interaction payload builders | 23 | tested |
 | `rattle-tls` | TLS interface and design only — **no TLS is implemented**, do not use for real connections | 9 | design-only |
 
 ## Website
@@ -83,12 +91,9 @@ data straight from `index.json`, so the site and the CLI always show the
 same packages — there is no separate database to keep in sync. You can
 search the packages and copy the install command for each one.
 
-The intended address is
-<https://its2pawan.github.io/rattle-registry/>. To be clear about the
-current state: that page goes live once GitHub Pages is enabled for this
-repository and the maintainer has verified the deployment — until then,
-please do not treat the URL as live yet. In the meantime you can run the
-site locally by serving this folder with any static file server, for
+The site is live at <https://its2pawan.github.io/rattle-registry/>
+(GitHub Pages, deployed from this repository). You can also run it
+locally by serving this folder with any static file server, for
 example:
 
 ```bash
@@ -143,37 +148,40 @@ Example entry:
 
 ## Publishing a package
 
-Publishing is a pull request, not an upload. The `publish` command only
-builds and validates your index entry — it never commits or pushes
-anything for you.
+Publishing is a pull request, not an upload: your package files stay in
+your own GitHub repository, the registry only indexes metadata plus a
+checksum, and the package goes live after a maintainer merges the PR —
+not instantly. The CLI can automate the fork, commit and pull request
+for you:
 
-1. Put your library in a public GitHub repository.
-2. Generate the entry (point `--folder` at a local copy of the package so
-   the checksum is computed for you):
+```bash
+# Scaffold a package folder, then edit rattlehub.json and push the
+# package to a public GitHub repository
+rattlehub init my-package
 
-   ```bash
-   npx -y github:Its2Pawan/rattle-registry publish \
-     --name rattle-json \
-     --version 0.1.0 \
-     --description "Dependency-free JSON parser and serializer for Rattle" \
-     --author Its2Pawan \
-     --repo https://github.com/Its2Pawan/rattle-libraries \
-     --path rattle-json \
-     --keywords json,parser,serializer \
-     --tests 28 \
-     --status tested \
-     --license MIT \
-     --folder ./rattle-json
-   ```
+# Preview the index entry (no token needed, nothing changes on GitHub)
+rattlehub publish --dry-run --folder ./my-package
 
-3. Fork this repository, add the printed entry to the package list in
-   `index.json`, and open a pull request describing your package.
-4. After review and merge, the package shows up in `search`, `list` and
-   `install` for everyone.
+# Fork the registry, commit the entry and open the pull request
+# (prints the PR link)
+rattlehub publish --auto --folder ./my-package
+```
 
-Be honest in your entry: if the code is a design or interface with no real
-implementation yet, say `--status design-only`. If your tests ran under
-`rustc` rather than the Rattle compiler, say so in your package README.
+`--auto` needs a GitHub fine-grained token in the `RATTLEHUB_TOKEN`
+environment variable, scoped to your `rattle-registry` fork with
+Contents and Pull requests read/write. Full walkthrough — token setup,
+manifest format, package requirements, duplicates/updates and FAQ — in
+[docs/AUTO-PUBLISH.md](docs/AUTO-PUBLISH.md).
+
+**Manual fallback (no token):** plain `rattlehub publish --folder
+./my-package` prints the validated entry JSON; fork this repository,
+add the entry to the package list in `index.json`, and open a pull
+request yourself.
+
+Be honest in your entry: if the code is a design or interface with no
+real implementation yet, use `"status": "design-only"` in the manifest.
+If your tests ran under `rustc` rather than the Rattle compiler, say so
+in your package README.
 
 ## Security
 
@@ -200,6 +208,7 @@ Made by **Its2Pawan**:
 
 - GitHub: [github.com/Its2Pawan](https://github.com/Its2Pawan)
 - Website: [its2pawan.us.ci](https://its2pawan.us.ci)
+- Sponsor: [github.com/sponsors/ALLAY-XD-20](https://github.com/sponsors/ALLAY-XD-20)
 
 ## License
 
