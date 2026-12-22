@@ -59,7 +59,7 @@ if [ "$DRY_RUN" = "1" ]; then
 fi
 
 # --- 1. Operating system check -------------------------------------------
-step "[1/5] Checking operating system"
+step "[1/6] Checking operating system"
 os_id=""
 os_like=""
 if [ -r /etc/os-release ]; then
@@ -106,7 +106,7 @@ if [ "$DRY_RUN" != "1" ] && [ "$(id -u)" -ne 0 ]; then
 fi
 
 # --- 2. Signing key ---------------------------------------------------------
-step "[2/5] Downloading repository signing key"
+step "[2/6] Downloading repository signing key"
 info "From: ${KEY_URL}"
 info "To:   ${KEYRING_FILE}"
 run install -d -m 0755 /usr/share/keyrings
@@ -131,7 +131,7 @@ else
 fi
 
 # --- 3. APT source ----------------------------------------------------------
-step "[3/5] Adding APT source"
+step "[3/6] Adding APT source"
 info "File: ${SOURCES_FILE}"
 info "Line: ${SOURCES_LINE}"
 if [ "$DRY_RUN" = "1" ]; then
@@ -142,7 +142,7 @@ else
 fi
 
 # --- 4. apt-get update ------------------------------------------------------
-step "[4/5] Updating package lists (apt-get update)"
+step "[4/6] Updating package lists (apt-get update)"
 if [ "$DRY_RUN" = "1" ]; then
     printf '    [dry-run] apt-get update\n'
 else
@@ -151,8 +151,30 @@ else
     fi
 fi
 
-# --- 5. Install rattle ------------------------------------------------------
-step "[5/5] Installing the rattle package"
+# --- 5. Node.js >= 18 (rattle CLI dependency) ------------------------------
+step "[5/6] Checking Node.js >= 18"
+node_major=0
+if command -v node >/dev/null 2>&1; then
+    node_major="$(node -v 2>/dev/null | sed 's/^v//' | cut -d. -f1)"
+    case "$node_major" in ''|*[!0-9]*) node_major=0 ;; esac
+fi
+if [ "$node_major" -ge 18 ]; then
+    info "Node.js $(node -v) found — OK"
+elif [ "$DRY_RUN" = "1" ]; then
+    printf '    [dry-run] Node.js >= 18 not found; would install Node.js 20 from NodeSource\n'
+else
+    info "Node.js >= 18 not found (Ubuntu 22.04 ships Node 12). Installing Node.js 20 from NodeSource..."
+    if ! curl -fsSL https://deb.nodesource.com/setup_20.x | bash -; then
+        die "NodeSource setup failed. Install Node.js >= 18 manually, then re-run this setup."
+    fi
+    if ! apt-get install -y nodejs; then
+        die "installing Node.js failed. Install Node.js >= 18 manually, then re-run this setup."
+    fi
+    info "Node.js $(node -v) installed."
+fi
+
+# --- 6. Install rattle ------------------------------------------------------
+step "[6/6] Installing the rattle package"
 if [ "$DRY_RUN" = "1" ]; then
     printf '    [dry-run] apt-get install -y rattle\n'
 else
