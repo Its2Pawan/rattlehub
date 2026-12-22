@@ -1,0 +1,216 @@
+{
+  "disclaimer": "Unofficial package registry for the Rattle language. Not affiliated with Anthropic.",
+  "name": "rattlehub",
+  "packages": [
+    {
+      "author": "Its2Pawan",
+      "description": "Full JSON parser + serializer",
+      "install": {
+        "bazel": "@rattle_libraries//rattle-json:rattle-json",
+        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-json",
+        "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
+      },
+      "keywords": [
+        "json",
+        "parser",
+        "serializer"
+      ],
+      "license": "MIT",
+      "name": "rattle-json",
+      "path": "rattle-json",
+      "repo": "https://github.com/Its2Pawan/rattle-libraries",
+      "sha256": "4a40ab8f6d4ebbbace55efd86dcd4226fbb32cde3a53552053a00056860eead1",
+      "status": "tested",
+      "tests": 28,
+      "version": "0.2.0"
+    },
+    {
+      "author": "Its2Pawan",
+      "description": "HTTP/1.1 request builder + response parser + URL",
+      "install": {
+        "bazel": "@rattle_libraries//rattle-http:rattle-http",
+        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-http",
+        "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
+      },
+      "keywords": [
+        "http",
+        "http1.1",
+        "url",
+        "parser"
+      ],
+      "license": "MIT",
+      "name": "rattle-http",
+      "path": "rattle-http",
+      "repo": "https://github.com/Its2Pawan/rattle-libraries",
+      "sha256": "a284d4559345631ea5d1390e3779ea7fcbea89421bb0bd86e9cb2e79ceb23e4e",
+      "status": "tested",
+      "tests": 33,
+      "version": "0.2.0"
+    },
+    {
+      "author": "Its2Pawan",
+      "description": "RFC 6455 frames + handshake",
+      "install": {
+        "bazel": "@rattle_libraries//rattle-websocket:rattle-websocket",
+        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-websocket",
+        "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
+      },
+      "keywords": [
+        "websocket",
+        "rfc6455",
+        "frames",
+        "handshake"
+      ],
+      "license": "MIT",
+      "name": "rattle-websocket",
+      "path": "rattle-websocket",
+      "repo": "https://github.com/Its2Pawan/rattle-libraries",
+      "sha256": "4dc87a65fc838412d634d4533b7f8376371f441dba7a478dd86cf3d8ac5d4514",
+      "status": "tested",
+      "tests": 33,
+      "version": "0.2.0"
+    },
+    {
+      "author": "Its2Pawan",
+      "description": "Discord protocol logic (gateway, REST, rate limits)",
+      "install": {
+        "bazel": "@rattle_libraries//rattle-discord:rattle-discord",
+        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-discord",
+        "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
+      },
+      "keywords": [
+        "discord",
+        "gateway",
+        "rest",
+        "rate-limits"
+      ],
+      "license": "MIT",
+      "name": "rattle-discord",
+      "path": "rattle-discord",
+      "repo": "https://github.com/Its2Pawan/rattle-libraries",
+      "sha256": "6ffd695a4c52db61979b3a73fa56cc8a7fb1908bc43bb7dd3459f68474ad11dc",
+      "status": "tested",
+      "tests": 23,
+      "version": "0.2.0"
+    },
+    {
+      "author": "Its2Pawan",
+      "description": "Design only TLS interface + FFI plan",
+      "install": {
+        "bazel": "@rattle_libraries//rattle-tls:rattle-tls",
+        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-tls",
+        "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
+      },
+      "keywords": [
+        "tls",
+        "ffi",
+        "design"
+      ],
+      "license": "MIT",
+      "name": "rattle-tls",
+      "path": "rattle-tls",
+      "repo": "https://github.com/Its2Pawan/rattle-libraries",
+      "sha256": "c34c95548fd56cccd5173e2358a51304bb8586ae5aa461fbf489758ec8832d2f",
+      "status": "design-only",
+      "tests": 9,
+      "version": "0.2.0"
+    },
+    {
+      "author": "Its2Pawan",
+      "description": "Lavalink v4 client protocol logic for Discord music bots",
+      "install": {
+        "bazel": "@rattle_libraries//rattle-lavalink:rattle-lavalink",
+        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-lavalink",
+        "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
+      },
+      "keywords": [
+        "lavalink",
+        "discord",
+        "music",
+        "audio",
+        "v4"
+      ],
+      "license": "MIT",
+      "name": "rattle-lavalink",
+      "path": "rattle-lavalink",
+      "repo": "https://github.com/Its2Pawan/rattle-libraries",
+      "sha256": "2a6d61a7e5e240a685ee4fb6d943e8826c9adc5ca291d9afa40d74c74a3ba103",
+      "status": "tested",
+      "tests": 28,
+      "version": "0.2.0"
+    },
+    {
+      "author": "Its2Pawan",
+      "description": "Music queue core with loop, shuffle, skip and progress formatting",
+      "install": {
+        "bazel": "@rattle_libraries//rattle-queue:rattle-queue",
+        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-queue",
+        "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
+      },
+      "keywords": [
+        "queue",
+        "music",
+        "loop",
+        "shuffle",
+        "skip"
+      ],
+      "license": "MIT",
+      "name": "rattle-queue",
+      "path": "rattle-queue",
+      "repo": "https://github.com/Its2Pawan/rattle-libraries",
+      "sha256": "09ddb17112936b5fe768c1ce1de93d67f35b233d851fb0953f218c16083a7f07",
+      "status": "tested",
+      "tests": 29,
+      "version": "0.2.0"
+    },
+    {
+      "author": "Its2Pawan",
+      "description": ".env parser with typed getters and secret masking",
+      "install": {
+        "bazel": "@rattle_libraries//rattle-config:rattle-config",
+        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-config",
+        "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
+      },
+      "keywords": [
+        "config",
+        "env",
+        "dotenv",
+        "secrets"
+      ],
+      "license": "MIT",
+      "name": "rattle-config",
+      "path": "rattle-config",
+      "repo": "https://github.com/Its2Pawan/rattle-libraries",
+      "sha256": "1cf1751238ab30f0044c570799ba4e737e45df2da110bee604ff036061acc651",
+      "status": "tested",
+      "tests": 31,
+      "version": "0.2.0"
+    },
+    {
+      "author": "Its2Pawan",
+      "description": "Leveled logger core with structured output",
+      "install": {
+        "bazel": "@rattle_libraries//rattle-logging:rattle-logging",
+        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-logging",
+        "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
+      },
+      "keywords": [
+        "logging",
+        "logger",
+        "structured",
+        "levels"
+      ],
+      "license": "MIT",
+      "name": "rattle-logging",
+      "path": "rattle-logging",
+      "repo": "https://github.com/Its2Pawan/rattle-libraries",
+      "sha256": "9aa59154907a46b3a5e4a59828a1abc9e85caea723bcff85a55a0b69d594634a",
+      "status": "tested",
+      "tests": 30,
+      "version": "0.2.0"
+    }
+  ],
+  "unofficial": true,
+  "updated": "2026-12-22",
+  "version": 1
+}
