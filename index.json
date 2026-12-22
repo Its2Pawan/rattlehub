@@ -7,7 +7,7 @@
       "description": "Full JSON parser + serializer",
       "install": {
         "bazel": "@rattle_libraries//rattle-json:rattle-json",
-        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-json",
+        "npx": "npx -y github:Its2Pawan/rattlehub install rattle-json",
         "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
       },
       "keywords": [
@@ -29,7 +29,7 @@
       "description": "HTTP/1.1 request builder + response parser + URL",
       "install": {
         "bazel": "@rattle_libraries//rattle-http:rattle-http",
-        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-http",
+        "npx": "npx -y github:Its2Pawan/rattlehub install rattle-http",
         "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
       },
       "keywords": [
@@ -52,7 +52,7 @@
       "description": "RFC 6455 frames + handshake",
       "install": {
         "bazel": "@rattle_libraries//rattle-websocket:rattle-websocket",
-        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-websocket",
+        "npx": "npx -y github:Its2Pawan/rattlehub install rattle-websocket",
         "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
       },
       "keywords": [
@@ -75,7 +75,7 @@
       "description": "Discord protocol logic (gateway, REST, rate limits)",
       "install": {
         "bazel": "@rattle_libraries//rattle-discord:rattle-discord",
-        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-discord",
+        "npx": "npx -y github:Its2Pawan/rattlehub install rattle-discord",
         "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
       },
       "keywords": [
@@ -98,7 +98,7 @@
       "description": "Design only TLS interface + FFI plan",
       "install": {
         "bazel": "@rattle_libraries//rattle-tls:rattle-tls",
-        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-tls",
+        "npx": "npx -y github:Its2Pawan/rattlehub install rattle-tls",
         "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
       },
       "keywords": [
@@ -120,7 +120,7 @@
       "description": "Lavalink v4 client protocol logic for Discord music bots",
       "install": {
         "bazel": "@rattle_libraries//rattle-lavalink:rattle-lavalink",
-        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-lavalink",
+        "npx": "npx -y github:Its2Pawan/rattlehub install rattle-lavalink",
         "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
       },
       "keywords": [
@@ -144,7 +144,7 @@
       "description": "Music queue core with loop, shuffle, skip and progress formatting",
       "install": {
         "bazel": "@rattle_libraries//rattle-queue:rattle-queue",
-        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-queue",
+        "npx": "npx -y github:Its2Pawan/rattlehub install rattle-queue",
         "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
       },
       "keywords": [
@@ -168,7 +168,7 @@
       "description": ".env parser with typed getters and secret masking",
       "install": {
         "bazel": "@rattle_libraries//rattle-config:rattle-config",
-        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-config",
+        "npx": "npx -y github:Its2Pawan/rattlehub install rattle-config",
         "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
       },
       "keywords": [
@@ -191,7 +191,7 @@
       "description": "Leveled logger core with structured output",
       "install": {
         "bazel": "@rattle_libraries//rattle-logging:rattle-logging",
-        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-logging",
+        "npx": "npx -y github:Its2Pawan/rattlehub install rattle-logging",
         "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
       },
       "keywords": [
@@ -214,7 +214,7 @@
       "description": "SHA-256 hash (FIPS 180-4), streaming + hex",
       "install": {
         "bazel": "@rattle_libraries//rattle-sha256:rattle-sha256",
-        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-sha256",
+        "npx": "npx -y github:Its2Pawan/rattlehub install rattle-sha256",
         "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
       },
       "keywords": [
@@ -236,7 +236,7 @@
       "description": "UUID v4 generate, parse, validate",
       "install": {
         "bazel": "@rattle_libraries//rattle-uuid:rattle-uuid",
-        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-uuid",
+        "npx": "npx -y github:Its2Pawan/rattlehub install rattle-uuid",
         "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
       },
       "keywords": [
@@ -258,7 +258,7 @@
       "description": "LRU cache with per-entry TTL and stats",
       "install": {
         "bazel": "@rattle_libraries//rattle-cache:rattle-cache",
-        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-cache",
+        "npx": "npx -y github:Its2Pawan/rattlehub install rattle-cache",
         "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
       },
       "keywords": [
@@ -280,7 +280,7 @@
       "description": "Retry policy: exponential backoff, jitter, deadline",
       "install": {
         "bazel": "@rattle_libraries//rattle-retry:rattle-retry",
-        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-retry",
+        "npx": "npx -y github:Its2Pawan/rattlehub install rattle-retry",
         "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
       },
       "keywords": [
@@ -302,7 +302,7 @@
       "description": "Redis RESP2 protocol encoder + parser",
       "install": {
         "bazel": "@rattle_libraries//rattle-redis:rattle-redis",
-        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-redis",
+        "npx": "npx -y github:Its2Pawan/rattlehub install rattle-redis",
         "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
       },
       "keywords": [
@@ -324,7 +324,7 @@
       "description": "Discord slash command + interaction payload builders",
       "install": {
         "bazel": "@rattle_libraries//rattle-discord-commands:rattle-discord-commands",
-        "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-discord-commands",
+        "npx": "npx -y github:Its2Pawan/rattlehub install rattle-discord-commands",
         "pip": "pip install git+https://github.com/Its2Pawan/rattle-libraries"
       },
       "keywords": [

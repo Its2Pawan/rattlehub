@@ -1,0 +1,6 @@
+# RattleHub — unofficial Rattle package registry by Its2Pawan.
+# Not affiliated with Anthropic.
+User-agent: *
+Allow: /
+
+Sitemap: https://its2pawan.github.io/rattlehub/sitemap.xml

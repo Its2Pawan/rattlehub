@@ -754,3 +754,13 @@ footer.site-footer{margin-top:0;padding-bottom:calc(32px + env(safe-area-inset-b
 .detail-close{position:absolute;top:14px;right:14px}
 .detail-panel .package-head{padding-right:52px}
 @media(min-width:1600px){.hero h1{max-width:20ch}.hero-sub{max-width:70ch}}
+
+/* SEO worker 2: noscript static package list */
+.noscript-packages{margin-top:24px;padding:20px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.noscript-packages h3{margin:0 0 8px}
+.noscript-packages ul{list-style:none;margin:16px 0;padding:0;display:grid;gap:16px}
+.noscript-packages li{border-top:1px solid var(--border);padding-top:14px}
+.noscript-packages h4{margin:0 0 6px;font-family:var(--font-code);overflow-wrap:anywhere}
+.noscript-packages h4 span{color:var(--muted);font-weight:400}
+.noscript-packages p{margin:6px 0;color:var(--muted);overflow-wrap:anywhere}
+.noscript-packages code{overflow-wrap:anywhere;word-break:break-word}

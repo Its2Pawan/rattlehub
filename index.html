@@ -3,32 +3,642 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RattleHub — Unofficial Package Registry for the Rattle Language</title>
-  <meta name="description" content="RattleHub: unofficial Rattle package registry by Its2Pawan. Search and install Rattle libraries in one command. Not affiliated with Anthropic.">
+  <title>RattleHub | Unofficial Rattle Package Registry & Libraries</title>
+  <meta name="description" content="RattleHub is an unofficial Rattle package registry by Its2Pawan: search 15 community libraries and install in one command. Not affiliated with Anthropic.">
   <meta name="author" content="Its2Pawan">
-  <meta name="keywords" content="Rattle, RattleHub, package registry, rattle-json, rattle-http, rattle-websocket, rattle-discord, rattle-lavalink, rattle-queue, rattle-sha256, rattle-redis, Its2Pawan">
-  <meta name="robots" content="index, follow">
+  <meta name="keywords" content="Rattle, RattleHub, unofficial Rattle package registry, Rattle libraries, Rattle language packages, rattle-json, rattle-http, rattle-websocket, rattle-discord, rattle-tls, rattle-lavalink, rattle-queue, rattle-config, rattle-logging, rattle-sha256, rattle-uuid, rattle-cache, rattle-retry, rattle-redis, rattle-discord-commands, Its2Pawan">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="application-name" content="RattleHub">
+  <meta name="apple-mobile-web-app-title" content="RattleHub">
   <meta name="theme-color" content="#0E1116">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://its2pawan.github.io/rattlehub/">
+  <link rel="alternate" hreflang="en" href="https://its2pawan.github.io/rattlehub/">
+  <link rel="alternate" hreflang="x-default" href="https://its2pawan.github.io/rattlehub/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RattleHub">
-  <meta property="og:title" content="RattleHub — Unofficial Package Registry for Rattle">
-  <meta property="og:description" content="Search and install community Rattle libraries from a plain index.json. Unofficial project by Its2Pawan — not affiliated with Anthropic.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="RattleHub | Unofficial Rattle Package Registry & Libraries">
+  <meta property="og:description" content="RattleHub is an unofficial Rattle package registry by Its2Pawan: search 15 community libraries and install in one command. Not affiliated with Anthropic.">
   <meta property="og:url" content="https://its2pawan.github.io/rattlehub/">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="RattleHub — Unofficial Package Registry for Rattle">
-  <meta name="twitter:description" content="Search and install community Rattle libraries. Unofficial, by Its2Pawan. Not affiliated with Anthropic.">
+  <meta property="og:image" content="https://its2pawan.github.io/rattlehub/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RattleHub — unofficial Rattle package registry by Its2Pawan. Not affiliated with Anthropic.">
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RattleHub | Unofficial Rattle Package Registry & Libraries">
+  <meta name="twitter:description" content="RattleHub is an unofficial Rattle package registry by Its2Pawan: search 15 community libraries and install in one command. Not affiliated with Anthropic.">
+  <meta name="twitter:image" content="https://its2pawan.github.io/rattlehub/og.png">
+  <meta name="twitter:image:alt" content="RattleHub — unofficial Rattle package registry by Its2Pawan. Not affiliated with Anthropic.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://its2pawan.github.io/rattlehub/#website",
+      "url": "https://its2pawan.github.io/rattlehub/",
+      "name": "RattleHub",
+      "alternateName": "RattleHub — Unofficial Rattle Package Registry",
+      "description": "RattleHub is an unofficial Rattle package registry by Its2Pawan: search 15 community libraries and install in one command. Not affiliated with Anthropic.",
+      "inLanguage": "en",
+      "publisher": {
+        "@type": "Person",
+        "name": "Its2Pawan",
+        "url": "https://github.com/Its2Pawan"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://its2pawan.github.io/rattlehub/#webpage",
+      "url": "https://its2pawan.github.io/rattlehub/",
+      "name": "RattleHub | Unofficial Rattle Package Registry & Libraries",
+      "description": "RattleHub is an unofficial Rattle package registry by Its2Pawan: search 15 community libraries and install in one command. Not affiliated with Anthropic.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://its2pawan.github.io/rattlehub/#website"
+      },
+      "about": {
+        "@id": "https://its2pawan.github.io/rattlehub/#packages"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://its2pawan.github.io/rattlehub/og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "dateModified": "2026-12-22"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://its2pawan.github.io/rattlehub/#packages",
+      "name": "RattleHub packages (unofficial registry)",
+      "description": "15 community Rattle libraries listed in index.json. Unofficial project by Its2Pawan; not affiliated with Anthropic. rattle-tls is design-only.",
+      "numberOfItems": 15,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "rattle-json",
+            "description": "Full JSON parser + serializer",
+            "applicationCategory": "DeveloperApplication",
+            "softwareVersion": "0.3.0",
+            "license": "https://opensource.org/licenses/MIT",
+            "author": {
+              "@type": "Person",
+              "name": "Its2Pawan",
+              "url": "https://github.com/Its2Pawan"
+            },
+            "url": "https://github.com/Its2Pawan/rattle-libraries/tree/main/rattle-json",
+            "keywords": "json, parser, serializer",
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "install command",
+                "value": "npx -y github:Its2Pawan/rattlehub install rattle-json"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "tests",
+                "value": 28
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "status",
+                "value": "tested"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "rattle-http",
+            "description": "HTTP/1.1 request builder + response parser + URL",
+            "applicationCategory": "DeveloperApplication",
+            "softwareVersion": "0.3.0",
+            "license": "https://opensource.org/licenses/MIT",
+            "author": {
+              "@type": "Person",
+              "name": "Its2Pawan",
+              "url": "https://github.com/Its2Pawan"
+            },
+            "url": "https://github.com/Its2Pawan/rattle-libraries/tree/main/rattle-http",
+            "keywords": "http, http1.1, url, parser",
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "install command",
+                "value": "npx -y github:Its2Pawan/rattlehub install rattle-http"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "tests",
+                "value": 33
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "status",
+                "value": "tested"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "rattle-websocket",
+            "description": "RFC 6455 frames + handshake",
+            "applicationCategory": "DeveloperApplication",
+            "softwareVersion": "0.3.0",
+            "license": "https://opensource.org/licenses/MIT",
+            "author": {
+              "@type": "Person",
+              "name": "Its2Pawan",
+              "url": "https://github.com/Its2Pawan"
+            },
+            "url": "https://github.com/Its2Pawan/rattle-libraries/tree/main/rattle-websocket",
+            "keywords": "websocket, rfc6455, frames, handshake",
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "install command",
+                "value": "npx -y github:Its2Pawan/rattlehub install rattle-websocket"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "tests",
+                "value": 33
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "status",
+                "value": "tested"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "rattle-discord",
+            "description": "Discord protocol logic (gateway, REST, rate limits)",
+            "applicationCategory": "DeveloperApplication",
+            "softwareVersion": "0.3.0",
+            "license": "https://opensource.org/licenses/MIT",
+            "author": {
+              "@type": "Person",
+              "name": "Its2Pawan",
+              "url": "https://github.com/Its2Pawan"
+            },
+            "url": "https://github.com/Its2Pawan/rattle-libraries/tree/main/rattle-discord",
+            "keywords": "discord, gateway, rest, rate-limits",
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "install command",
+                "value": "npx -y github:Its2Pawan/rattlehub install rattle-discord"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "tests",
+                "value": 23
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "status",
+                "value": "tested"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "rattle-tls",
+            "description": "Design only TLS interface + FFI plan Design-only: interface and FFI plan, no real TLS implementation yet.",
+            "applicationCategory": "DeveloperApplication",
+            "softwareVersion": "0.3.0",
+            "license": "https://opensource.org/licenses/MIT",
+            "author": {
+              "@type": "Person",
+              "name": "Its2Pawan",
+              "url": "https://github.com/Its2Pawan"
+            },
+            "url": "https://github.com/Its2Pawan/rattle-libraries/tree/main/rattle-tls",
+            "keywords": "tls, ffi, design",
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "install command",
+                "value": "npx -y github:Its2Pawan/rattlehub install rattle-tls"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "tests",
+                "value": 9
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "status",
+                "value": "design-only"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "rattle-lavalink",
+            "description": "Lavalink v4 client protocol logic for Discord music bots",
+            "applicationCategory": "DeveloperApplication",
+            "softwareVersion": "0.3.0",
+            "license": "https://opensource.org/licenses/MIT",
+            "author": {
+              "@type": "Person",
+              "name": "Its2Pawan",
+              "url": "https://github.com/Its2Pawan"
+            },
+            "url": "https://github.com/Its2Pawan/rattle-libraries/tree/main/rattle-lavalink",
+            "keywords": "lavalink, discord, music, audio, v4",
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "install command",
+                "value": "npx -y github:Its2Pawan/rattlehub install rattle-lavalink"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "tests",
+                "value": 28
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "status",
+                "value": "tested"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "rattle-queue",
+            "description": "Music queue core with loop, shuffle, skip and progress formatting",
+            "applicationCategory": "DeveloperApplication",
+            "softwareVersion": "0.3.0",
+            "license": "https://opensource.org/licenses/MIT",
+            "author": {
+              "@type": "Person",
+              "name": "Its2Pawan",
+              "url": "https://github.com/Its2Pawan"
+            },
+            "url": "https://github.com/Its2Pawan/rattle-libraries/tree/main/rattle-queue",
+            "keywords": "queue, music, loop, shuffle, skip",
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "install command",
+                "value": "npx -y github:Its2Pawan/rattlehub install rattle-queue"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "tests",
+                "value": 29
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "status",
+                "value": "tested"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "rattle-config",
+            "description": ".env parser with typed getters and secret masking",
+            "applicationCategory": "DeveloperApplication",
+            "softwareVersion": "0.3.0",
+            "license": "https://opensource.org/licenses/MIT",
+            "author": {
+              "@type": "Person",
+              "name": "Its2Pawan",
+              "url": "https://github.com/Its2Pawan"
+            },
+            "url": "https://github.com/Its2Pawan/rattle-libraries/tree/main/rattle-config",
+            "keywords": "config, env, dotenv, secrets",
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "install command",
+                "value": "npx -y github:Its2Pawan/rattlehub install rattle-config"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "tests",
+                "value": 31
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "status",
+                "value": "tested"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "rattle-logging",
+            "description": "Leveled logger core with structured output",
+            "applicationCategory": "DeveloperApplication",
+            "softwareVersion": "0.3.0",
+            "license": "https://opensource.org/licenses/MIT",
+            "author": {
+              "@type": "Person",
+              "name": "Its2Pawan",
+              "url": "https://github.com/Its2Pawan"
+            },
+            "url": "https://github.com/Its2Pawan/rattle-libraries/tree/main/rattle-logging",
+            "keywords": "logging, logger, structured, levels",
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "install command",
+                "value": "npx -y github:Its2Pawan/rattlehub install rattle-logging"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "tests",
+                "value": 30
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "status",
+                "value": "tested"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "rattle-sha256",
+            "description": "SHA-256 hash (FIPS 180-4), streaming + hex",
+            "applicationCategory": "DeveloperApplication",
+            "softwareVersion": "0.3.0",
+            "license": "https://opensource.org/licenses/MIT",
+            "author": {
+              "@type": "Person",
+              "name": "Its2Pawan",
+              "url": "https://github.com/Its2Pawan"
+            },
+            "url": "https://github.com/Its2Pawan/rattle-libraries/tree/main/rattle-sha256",
+            "keywords": "sha256, hash, checksum",
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "install command",
+                "value": "npx -y github:Its2Pawan/rattlehub install rattle-sha256"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "tests",
+                "value": 12
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "status",
+                "value": "tested"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "rattle-uuid",
+            "description": "UUID v4 generate, parse, validate",
+            "applicationCategory": "DeveloperApplication",
+            "softwareVersion": "0.3.0",
+            "license": "https://opensource.org/licenses/MIT",
+            "author": {
+              "@type": "Person",
+              "name": "Its2Pawan",
+              "url": "https://github.com/Its2Pawan"
+            },
+            "url": "https://github.com/Its2Pawan/rattle-libraries/tree/main/rattle-uuid",
+            "keywords": "uuid, id, guid",
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "install command",
+                "value": "npx -y github:Its2Pawan/rattlehub install rattle-uuid"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "tests",
+                "value": 15
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "status",
+                "value": "tested"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "rattle-cache",
+            "description": "LRU cache with per-entry TTL and stats",
+            "applicationCategory": "DeveloperApplication",
+            "softwareVersion": "0.3.0",
+            "license": "https://opensource.org/licenses/MIT",
+            "author": {
+              "@type": "Person",
+              "name": "Its2Pawan",
+              "url": "https://github.com/Its2Pawan"
+            },
+            "url": "https://github.com/Its2Pawan/rattle-libraries/tree/main/rattle-cache",
+            "keywords": "cache, lru, ttl",
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "install command",
+                "value": "npx -y github:Its2Pawan/rattlehub install rattle-cache"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "tests",
+                "value": 18
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "status",
+                "value": "tested"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "rattle-retry",
+            "description": "Retry policy: exponential backoff, jitter, deadline",
+            "applicationCategory": "DeveloperApplication",
+            "softwareVersion": "0.3.0",
+            "license": "https://opensource.org/licenses/MIT",
+            "author": {
+              "@type": "Person",
+              "name": "Its2Pawan",
+              "url": "https://github.com/Its2Pawan"
+            },
+            "url": "https://github.com/Its2Pawan/rattle-libraries/tree/main/rattle-retry",
+            "keywords": "retry, backoff, resilience",
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "install command",
+                "value": "npx -y github:Its2Pawan/rattlehub install rattle-retry"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "tests",
+                "value": 24
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "status",
+                "value": "tested"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "rattle-redis",
+            "description": "Redis RESP2 protocol encoder + parser",
+            "applicationCategory": "DeveloperApplication",
+            "softwareVersion": "0.3.0",
+            "license": "https://opensource.org/licenses/MIT",
+            "author": {
+              "@type": "Person",
+              "name": "Its2Pawan",
+              "url": "https://github.com/Its2Pawan"
+            },
+            "url": "https://github.com/Its2Pawan/rattle-libraries/tree/main/rattle-redis",
+            "keywords": "redis, resp, protocol",
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "install command",
+                "value": "npx -y github:Its2Pawan/rattlehub install rattle-redis"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "tests",
+                "value": 26
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "status",
+                "value": "tested"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "rattle-discord-commands",
+            "description": "Discord slash command + interaction payload builders",
+            "applicationCategory": "DeveloperApplication",
+            "softwareVersion": "0.3.0",
+            "license": "https://opensource.org/licenses/MIT",
+            "author": {
+              "@type": "Person",
+              "name": "Its2Pawan",
+              "url": "https://github.com/Its2Pawan"
+            },
+            "url": "https://github.com/Its2Pawan/rattle-libraries/tree/main/rattle-discord-commands",
+            "keywords": "discord, slash-commands, interactions",
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "install command",
+                "value": "npx -y github:Its2Pawan/rattlehub install rattle-discord-commands"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "tests",
+                "value": 23
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "status",
+                "value": "tested"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230E1116'/%3E%3Ctext x='50' y='68' font-size='58' font-family='monospace' font-weight='bold' fill='%23F97316' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=0.3.1">
-  <script src="app.js?v=0.3.1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=0.3.2">
+  <script src="app.js?v=0.3.2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -108,7 +718,7 @@
       <div class="container">
         <h2 id="packages-heading">Packages</h2>
         <p class="section-sub">Every entry below comes straight from <code>index.json</code> in the
-          <a href="https://github.com/Its2Pawan/rattlehub" target="_blank" rel="noopener noreferrer">rattle-registry</a>
+          <a href="https://github.com/Its2Pawan/rattlehub" target="_blank" rel="noopener noreferrer">rattlehub</a>
           repository. Select a package for its install commands and checksum.</p>
         <div class="packages-controls">
           <div class="control">
@@ -140,9 +750,108 @@
           <div class="package-card skeleton" aria-hidden="true"><div class="sk-line sk-title"></div><div class="sk-line"></div><div class="sk-line sk-short"></div><div class="sk-line sk-cmd"></div></div>
         </div>
         <noscript>
-          <p class="noscript-note">JavaScript is off, so the package list cannot load here.
-            Browse <a href="https://github.com/Its2Pawan/rattlehub/blob/main/index.json">index.json on GitHub</a>
-            or run <code>npx -y github:Its2Pawan/rattlehub list</code>.</p>
+          <div class="noscript-packages">
+            <h3>All 15 Rattle packages</h3>
+            <p>JavaScript is off, so the interactive package list cannot load — here is the full
+              static list from <code>index.json</code>. RattleHub is an <strong>unofficial</strong>
+              registry by Its2Pawan and is not affiliated with, endorsed by, or supported by Anthropic.
+              Test counts are library-logic tests, not Rattle-compiler verification.</p>
+            <ul>
+            <li>
+              <h4>rattle-json <span>v0.3.0</span></h4>
+              <p>Full JSON parser + serializer</p>
+              <p>Install: <code>npx -y github:Its2Pawan/rattlehub install rattle-json</code></p>
+              <p>Tests: 28 · Status: tested · License: MIT · Author: Its2Pawan</p>
+            </li>
+            <li>
+              <h4>rattle-http <span>v0.3.0</span></h4>
+              <p>HTTP/1.1 request builder + response parser + URL</p>
+              <p>Install: <code>npx -y github:Its2Pawan/rattlehub install rattle-http</code></p>
+              <p>Tests: 33 · Status: tested · License: MIT · Author: Its2Pawan</p>
+            </li>
+            <li>
+              <h4>rattle-websocket <span>v0.3.0</span></h4>
+              <p>RFC 6455 frames + handshake</p>
+              <p>Install: <code>npx -y github:Its2Pawan/rattlehub install rattle-websocket</code></p>
+              <p>Tests: 33 · Status: tested · License: MIT · Author: Its2Pawan</p>
+            </li>
+            <li>
+              <h4>rattle-discord <span>v0.3.0</span></h4>
+              <p>Discord protocol logic (gateway, REST, rate limits)</p>
+              <p>Install: <code>npx -y github:Its2Pawan/rattlehub install rattle-discord</code></p>
+              <p>Tests: 23 · Status: tested · License: MIT · Author: Its2Pawan</p>
+            </li>
+            <li>
+              <h4>rattle-tls <span>v0.3.0</span></h4>
+              <p>Design only TLS interface + FFI plan</p>
+              <p><strong>Design-only:</strong> this is a TLS interface and FFI plan only — there is no real TLS implementation yet. Do not use it for real TLS connections.</p>
+              <p>Install: <code>npx -y github:Its2Pawan/rattlehub install rattle-tls</code></p>
+              <p>Tests: 9 · Status: design-only · License: MIT · Author: Its2Pawan</p>
+            </li>
+            <li>
+              <h4>rattle-lavalink <span>v0.3.0</span></h4>
+              <p>Lavalink v4 client protocol logic for Discord music bots</p>
+              <p>Install: <code>npx -y github:Its2Pawan/rattlehub install rattle-lavalink</code></p>
+              <p>Tests: 28 · Status: tested · License: MIT · Author: Its2Pawan</p>
+            </li>
+            <li>
+              <h4>rattle-queue <span>v0.3.0</span></h4>
+              <p>Music queue core with loop, shuffle, skip and progress formatting</p>
+              <p>Install: <code>npx -y github:Its2Pawan/rattlehub install rattle-queue</code></p>
+              <p>Tests: 29 · Status: tested · License: MIT · Author: Its2Pawan</p>
+            </li>
+            <li>
+              <h4>rattle-config <span>v0.3.0</span></h4>
+              <p>.env parser with typed getters and secret masking</p>
+              <p>Install: <code>npx -y github:Its2Pawan/rattlehub install rattle-config</code></p>
+              <p>Tests: 31 · Status: tested · License: MIT · Author: Its2Pawan</p>
+            </li>
+            <li>
+              <h4>rattle-logging <span>v0.3.0</span></h4>
+              <p>Leveled logger core with structured output</p>
+              <p>Install: <code>npx -y github:Its2Pawan/rattlehub install rattle-logging</code></p>
+              <p>Tests: 30 · Status: tested · License: MIT · Author: Its2Pawan</p>
+            </li>
+            <li>
+              <h4>rattle-sha256 <span>v0.3.0</span></h4>
+              <p>SHA-256 hash (FIPS 180-4), streaming + hex</p>
+              <p>Install: <code>npx -y github:Its2Pawan/rattlehub install rattle-sha256</code></p>
+              <p>Tests: 12 · Status: tested · License: MIT · Author: Its2Pawan</p>
+            </li>
+            <li>
+              <h4>rattle-uuid <span>v0.3.0</span></h4>
+              <p>UUID v4 generate, parse, validate</p>
+              <p>Install: <code>npx -y github:Its2Pawan/rattlehub install rattle-uuid</code></p>
+              <p>Tests: 15 · Status: tested · License: MIT · Author: Its2Pawan</p>
+            </li>
+            <li>
+              <h4>rattle-cache <span>v0.3.0</span></h4>
+              <p>LRU cache with per-entry TTL and stats</p>
+              <p>Install: <code>npx -y github:Its2Pawan/rattlehub install rattle-cache</code></p>
+              <p>Tests: 18 · Status: tested · License: MIT · Author: Its2Pawan</p>
+            </li>
+            <li>
+              <h4>rattle-retry <span>v0.3.0</span></h4>
+              <p>Retry policy: exponential backoff, jitter, deadline</p>
+              <p>Install: <code>npx -y github:Its2Pawan/rattlehub install rattle-retry</code></p>
+              <p>Tests: 24 · Status: tested · License: MIT · Author: Its2Pawan</p>
+            </li>
+            <li>
+              <h4>rattle-redis <span>v0.3.0</span></h4>
+              <p>Redis RESP2 protocol encoder + parser</p>
+              <p>Install: <code>npx -y github:Its2Pawan/rattlehub install rattle-redis</code></p>
+              <p>Tests: 26 · Status: tested · License: MIT · Author: Its2Pawan</p>
+            </li>
+            <li>
+              <h4>rattle-discord-commands <span>v0.3.0</span></h4>
+              <p>Discord slash command + interaction payload builders</p>
+              <p>Install: <code>npx -y github:Its2Pawan/rattlehub install rattle-discord-commands</code></p>
+              <p>Tests: 23 · Status: tested · License: MIT · Author: Its2Pawan</p>
+            </li>
+            </ul>
+            <p>Raw index: <a href="https://github.com/Its2Pawan/rattlehub/blob/main/index.json">index.json on GitHub</a>
+              · CLI: <code>npx -y github:Its2Pawan/rattlehub list</code></p>
+          </div>
         </noscript>
       </div>
     </section>
@@ -366,7 +1075,7 @@
           <li><a href="https://its2pawan.us.ci" target="_blank" rel="noopener noreferrer">its2pawan.us.ci</a></li>
           <li><a href="https://its2pawan.github.io/its2pawan-hq/" target="_blank" rel="noopener noreferrer">Its2Pawan HQ</a></li>
           <li><a href="https://github.com/Its2Pawan/rattle-libraries" target="_blank" rel="noopener noreferrer">rattle-libraries</a></li>
-          <li><a href="https://github.com/Its2Pawan/rattlehub" target="_blank" rel="noopener noreferrer">rattle-registry</a></li>
+          <li><a href="https://github.com/Its2Pawan/rattlehub" target="_blank" rel="noopener noreferrer">rattlehub</a></li>
           <li><a href="https://github.com/Its2Pawan/rattle-libraries/blob/main/docs/PACKAGE-GUIDE.md" target="_blank" rel="noopener noreferrer">Package guide</a></li>
           <li><a href="https://github.com/sponsors/ALLAY-XD-20" target="_blank" rel="noopener noreferrer">Sponsor</a></li>
         </ul>
