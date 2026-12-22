@@ -1,0 +1,38 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Architectures: amd64 all
+Codename: stable
+Components: main
+Date: Tue, 22 Dec 2026 16:00:58 +0000
+Description: RattleHub APT repository
+Label: RattleHub
+Origin: RattleHub
+Suite: stable
+MD5Sum:
+ 6f15c32940971010887a1f2c258daaf8             2334 main/binary-all/Packages
+ 53d1839ca833dadaab38e15772873946             1168 main/binary-all/Packages.gz
+ 6f15c32940971010887a1f2c258daaf8             2334 main/binary-amd64/Packages
+ 53d1839ca833dadaab38e15772873946             1168 main/binary-amd64/Packages.gz
+SHA1:
+ cf42c0b22b5ffb8b3ee5d3521a0955d247855958             2334 main/binary-all/Packages
+ aa5c50eecebf650d8073530f537341372d9e14bf             1168 main/binary-all/Packages.gz
+ cf42c0b22b5ffb8b3ee5d3521a0955d247855958             2334 main/binary-amd64/Packages
+ aa5c50eecebf650d8073530f537341372d9e14bf             1168 main/binary-amd64/Packages.gz
+SHA256:
+ 23a91870dc4c441558466737840a8b2cd55fa75e77745d8eb6302ae041fa97b8             2334 main/binary-all/Packages
+ 1c7587cb06101b73df96dc35d974a085859e18b965f2037a2b7d9a023564f7f2             1168 main/binary-all/Packages.gz
+ 23a91870dc4c441558466737840a8b2cd55fa75e77745d8eb6302ae041fa97b8             2334 main/binary-amd64/Packages
+ 1c7587cb06101b73df96dc35d974a085859e18b965f2037a2b7d9a023564f7f2             1168 main/binary-amd64/Packages.gz
+SHA512:
+ 59129f4754991df3e380a68cd8cb2cf06e25fa3cfc0c879894bd068a7a4e1bda301a687e6e622830cb06b67aac52987e3604592b883c88edd324dfc5a768edfb             2334 main/binary-all/Packages
+ ab6ef0aaae0fa7f43dcedd961fdc6c9790c9578b2aa2beddacca2beb0fa419c951d80e0d443a5d40e50fd9457627c0088df154bd0fb77b61baa0326ff38424fe             1168 main/binary-all/Packages.gz
+ 59129f4754991df3e380a68cd8cb2cf06e25fa3cfc0c879894bd068a7a4e1bda301a687e6e622830cb06b67aac52987e3604592b883c88edd324dfc5a768edfb             2334 main/binary-amd64/Packages
+ ab6ef0aaae0fa7f43dcedd961fdc6c9790c9578b2aa2beddacca2beb0fa419c951d80e0d443a5d40e50fd9457627c0088df154bd0fb77b61baa0326ff38424fe             1168 main/binary-amd64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYIAB0WIQRvhTOVOcU+fznChtnIt4qbkA1FTAUCayqeugAKCRDIt4qbkA1F
+TPy8AP9vOXDqIb7lqxc7WkaOeynagLTUHxaUFO0hGrqDEtvLeAD/cTC2bDUoqHL9
+zVlN87Z8aK92Ky70IStyjw//Aj2QLAc=
+=odSP
+-----END PGP SIGNATURE-----

@@ -36,7 +36,7 @@
     var install = (pkg && pkg.install) || {};
     if (install[kind]) return String(install[kind]);
     var name = str(pkg && pkg.name, 'package');
-    if (kind === 'npx') return 'npx -y github:Its2Pawan/rattle-registry install ' + name;
+    if (kind === 'npx') return 'npx -y github:Its2Pawan/rattlehub install ' + name;
     if (kind === 'pip') return 'pip install git+' + str(pkg && pkg.repo);
     if (kind === 'bazel') return '@rattle_libraries//' + str(pkg && pkg.path, name) + ':' + name;
     return '';
@@ -660,7 +660,7 @@
         license: license,
         sha256: '',
         install: {
-          npx: 'npx -y github:Its2Pawan/rattle-registry install ' + name,
+          npx: 'npx -y github:Its2Pawan/rattlehub install ' + name,
           pip: 'pip install git+' + repo,
           bazel: '@rattle_libraries//' + (path === '.' ? name : path) + ':' + name
         }

@@ -10,14 +10,14 @@
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0E1116">
   <meta name="color-scheme" content="dark">
-  <link rel="canonical" href="https://its2pawan.github.io/rattle-registry/">
+  <link rel="canonical" href="https://its2pawan.github.io/rattlehub/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RattleHub">
   <meta property="og:title" content="RattleHub — Unofficial Package Registry for Rattle">
   <meta property="og:description" content="Search and install community Rattle libraries from a plain index.json. Unofficial project by Its2Pawan — not affiliated with Anthropic.">
-  <meta property="og:url" content="https://its2pawan.github.io/rattle-registry/">
+  <meta property="og:url" content="https://its2pawan.github.io/rattlehub/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="RattleHub — Unofficial Package Registry for Rattle">
   <meta name="twitter:description" content="Search and install community Rattle libraries. Unofficial, by Its2Pawan. Not affiliated with Anthropic.">
@@ -46,7 +46,7 @@
           <li><a href="#install">Install</a></li>
           <li><a href="#publish">Publish</a></li>
           <li><a href="#guide">Guide</a></li>
-          <li><a href="https://github.com/Its2Pawan/rattle-registry" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://github.com/Its2Pawan/rattlehub" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         </ul>
       </nav>
     </div>
@@ -75,7 +75,7 @@
         </form>
 
         <div class="command-line">
-          <code id="hero-install-command">npx -y github:Its2Pawan/rattle-registry install rattle-json</code>
+          <code id="hero-install-command">npx -y github:Its2Pawan/rattlehub install rattle-json</code>
           <button type="button" class="copy-btn" data-copy-target="hero-install-command"
                   aria-label="Copy install command">Copy</button>
         </div>
@@ -108,7 +108,7 @@
       <div class="container">
         <h2 id="packages-heading">Packages</h2>
         <p class="section-sub">Every entry below comes straight from <code>index.json</code> in the
-          <a href="https://github.com/Its2Pawan/rattle-registry" target="_blank" rel="noopener noreferrer">rattle-registry</a>
+          <a href="https://github.com/Its2Pawan/rattlehub" target="_blank" rel="noopener noreferrer">rattle-registry</a>
           repository. Select a package for its install commands and checksum.</p>
         <div class="packages-controls">
           <div class="control">
@@ -141,8 +141,8 @@
         </div>
         <noscript>
           <p class="noscript-note">JavaScript is off, so the package list cannot load here.
-            Browse <a href="https://github.com/Its2Pawan/rattle-registry/blob/main/index.json">index.json on GitHub</a>
-            or run <code>npx -y github:Its2Pawan/rattle-registry list</code>.</p>
+            Browse <a href="https://github.com/Its2Pawan/rattlehub/blob/main/index.json">index.json on GitHub</a>
+            or run <code>npx -y github:Its2Pawan/rattlehub list</code>.</p>
         </noscript>
       </div>
     </section>
@@ -163,15 +163,15 @@
             <h3 id="install-npx-heading">1 · npx <span class="badge">Recommended</span></h3>
             <p>No install needed first — run the CLI straight from GitHub. It downloads the package folder, verifies its SHA-256 checksum against the index, and copies it into your project. It never runs package code.</p>
             <div class="command-line">
-              <code id="install-npx-command">npx -y github:Its2Pawan/rattle-registry install rattle-json</code>
+              <code id="install-npx-command">npx -y github:Its2Pawan/rattlehub install rattle-json</code>
               <button type="button" class="copy-btn" data-copy-target="install-npx-command" aria-label="Copy npx install command">Copy</button>
             </div>
             <div class="command-line">
-              <code id="install-npx-list">npx -y github:Its2Pawan/rattle-registry list</code>
+              <code id="install-npx-list">npx -y github:Its2Pawan/rattlehub list</code>
               <button type="button" class="copy-btn" data-copy-target="install-npx-list" aria-label="Copy npx list command">Copy</button>
             </div>
             <div class="command-line">
-              <code id="install-npx-search">npx -y github:Its2Pawan/rattle-registry search json</code>
+              <code id="install-npx-search">npx -y github:Its2Pawan/rattlehub search json</code>
               <button type="button" class="copy-btn" data-copy-target="install-npx-search" aria-label="Copy npx search command">Copy</button>
             </div>
           </article>
@@ -313,11 +313,11 @@
           <li>Put your library in a public GitHub repository.</li>
           <li>Generate the entry above — or run the CLI, which also computes the SHA-256 checksum from a local copy of your package folder:
             <div class="command-line">
-              <code id="publish-cli-command">npx -y github:Its2Pawan/rattle-registry publish --name rattle-json --version 0.1.0 --description "Dependency-free JSON parser and serializer for Rattle" --author Its2Pawan --repo https://github.com/Its2Pawan/rattle-libraries --path rattle-json --keywords json,parser,serializer --tests 28 --status tested --license MIT --folder ./rattle-json</code>
+              <code id="publish-cli-command">npx -y github:Its2Pawan/rattlehub publish --name rattle-json --version 0.1.0 --description "Dependency-free JSON parser and serializer for Rattle" --author Its2Pawan --repo https://github.com/Its2Pawan/rattle-libraries --path rattle-json --keywords json,parser,serializer --tests 28 --status tested --license MIT --folder ./rattle-json</code>
               <button type="button" class="copy-btn" data-copy-target="publish-cli-command" aria-label="Copy publish CLI command">Copy</button>
             </div>
           </li>
-          <li>Fork <a href="https://github.com/Its2Pawan/rattle-registry" target="_blank" rel="noopener noreferrer">Its2Pawan/rattle-registry</a>,
+          <li>Fork <a href="https://github.com/Its2Pawan/rattlehub" target="_blank" rel="noopener noreferrer">Its2Pawan/rattlehub</a>,
             add your entry to the <code>packages</code> array in <code>index.json</code> (including the <code>sha256</code> checksum), and open a pull request describing your package.</li>
           <li>After review and merge, the package shows up in <code>search</code>, <code>list</code> and <code>install</code> — and on this page, which reads the same <code>index.json</code>.</li>
         </ol>
@@ -364,7 +364,7 @@
           <li><a href="https://github.com/Its2Pawan" target="_blank" rel="noopener noreferrer">github.com/Its2Pawan</a></li>
           <li><a href="https://its2pawan.us.ci" target="_blank" rel="noopener noreferrer">its2pawan.us.ci</a></li>
           <li><a href="https://github.com/Its2Pawan/rattle-libraries" target="_blank" rel="noopener noreferrer">rattle-libraries</a></li>
-          <li><a href="https://github.com/Its2Pawan/rattle-registry" target="_blank" rel="noopener noreferrer">rattle-registry</a></li>
+          <li><a href="https://github.com/Its2Pawan/rattlehub" target="_blank" rel="noopener noreferrer">rattle-registry</a></li>
           <li><a href="https://github.com/Its2Pawan/rattle-libraries/blob/main/docs/PACKAGE-GUIDE.md" target="_blank" rel="noopener noreferrer">Package guide</a></li>
           <li><a href="https://github.com/sponsors/ALLAY-XD-20" target="_blank" rel="noopener noreferrer">Sponsor</a></li>
         </ul>

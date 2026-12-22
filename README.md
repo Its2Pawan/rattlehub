@@ -27,16 +27,16 @@ run the CLI directly from GitHub:
 
 ```bash
 # See everything in the registry
-npx -y github:Its2Pawan/rattle-registry list
+npx -y github:Its2Pawan/rattlehub list
 
 # Search by name, description or keyword
-npx -y github:Its2Pawan/rattle-registry search json
+npx -y github:Its2Pawan/rattlehub search json
 
 # Show details for one package
-npx -y github:Its2Pawan/rattle-registry info rattle-json
+npx -y github:Its2Pawan/rattlehub info rattle-json
 
 # Install a package into the current project
-npx -y github:Its2Pawan/rattle-registry install rattle-json
+npx -y github:Its2Pawan/rattlehub install rattle-json
 ```
 
 `install` downloads the package folder from its GitHub repository, checks
@@ -91,7 +91,7 @@ data straight from `index.json`, so the site and the CLI always show the
 same packages — there is no separate database to keep in sync. You can
 search the packages and copy the install command for each one.
 
-The site is live at <https://its2pawan.github.io/rattle-registry/>
+The site is live at <https://its2pawan.github.io/rattlehub/>
 (GitHub Pages, deployed from this repository). You can also run it
 locally by serving this folder with any static file server, for
 example:
@@ -141,7 +141,7 @@ Example entry:
   "license": "MIT",
   "sha256": "<sha256-hex>",
   "install": {
-    "npx": "npx -y github:Its2Pawan/rattle-registry install rattle-json"
+    "npx": "npx -y github:Its2Pawan/rattlehub install rattle-json"
   }
 }
 ```

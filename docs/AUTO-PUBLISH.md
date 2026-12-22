@@ -3,7 +3,7 @@
 RattleHub is an **unofficial, community package registry** for the Rattle
 language. It has **no server and no account system of its own** — it is
 built entirely on GitHub. The registry is one `index.json` file in the
-[rattle-registry](https://github.com/Its2Pawan/rattle-registry)
+[rattle-registry](https://github.com/Its2Pawan/rattlehub)
 repository, and publishing means getting your package's entry added to
 that file through a pull request.
 
@@ -68,7 +68,7 @@ If you have not installed the CLI, every `rattlehub` command above can
 be run through `npx` instead, for example:
 
 ```bash
-npx -y github:Its2Pawan/rattle-registry publish --dry-run --folder ./my-package
+npx -y github:Its2Pawan/rattlehub publish --dry-run --folder ./my-package
 ```
 
 ## Manifest format: `rattlehub.json`
@@ -179,7 +179,7 @@ possible:
      creates the fork for you during `--auto`, but a token scoped to
      specific repositories can only act on repositories that already
      exist and were selected. So either **fork
-     [rattle-registry](https://github.com/Its2Pawan/rattle-registry)
+     [rattle-registry](https://github.com/Its2Pawan/rattlehub)
      manually first**, then scope the token to that fork (recommended),
      or grant access to all repositories for this one token and revoke
      it right after publishing. The fork-first route keeps the token
@@ -249,7 +249,7 @@ rattlehub publish --folder ./my-package
 
 Then do the rest by hand:
 
-1. Fork [rattle-registry](https://github.com/Its2Pawan/rattle-registry).
+1. Fork [rattle-registry](https://github.com/Its2Pawan/rattlehub).
 2. Add the printed entry to the package list in `index.json` (or update
    your existing entry for a new version).
 3. Open a pull request describing your package.

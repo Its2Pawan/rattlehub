@@ -1,0 +1,53 @@
+Package: rattle-libraries
+Architecture: all
+Version: 0.3.0
+Priority: optional
+Section: misc
+Maintainer: Its2Pawan
+Installed-Size: 772
+Filename: pool/main/r/rattle-libraries/rattle-libraries_0.3.0_all.deb
+Size: 129796
+MD5sum: bf4abc9967e431652bd1b4e6009ff9b5
+SHA1: a918cb399bac061e2f953dc72d0e40017f3208bd
+SHA256: a5861390e6d36849ba5dc7cb7499b41cf0afd1ef6de9f2c637ce9f509b676f0e
+SHA512: e7dbda849aa3803c586b744a5909926add6697a4684e8dbb39a6dd71583c2c3f839ad677587f5fd8869aae84e934e62835b737360432c12c36409b4255881611
+Homepage: https://its2pawan.github.io/rattle-registry/
+Description: 15 libraries for the Rattle language
+ This package installs 15 libraries for the Rattle language into
+ /usr/share/rattle-libraries/: rattle-json, rattle-http, rattle-websocket,
+ rattle-discord, rattle-tls, rattle-lavalink, rattle-queue, rattle-config,
+ rattle-logging, rattle-sha256, rattle-uuid, rattle-cache, rattle-retry,
+ rattle-redis and rattle-discord-commands.
+ .
+ The library logic was logic-tested with rustc. It is NOT
+ Rattle-compiler verified. This is an unofficial package and it
+ includes no compiler.
+
+Package: rattle
+Architecture: all
+Version: 0.3.0
+Priority: optional
+Section: devel
+Maintainer: Its2Pawan
+Installed-Size: 128
+Depends: nodejs (>= 18)
+Filename: pool/main/r/rattle/rattle_0.3.0_all.deb
+Size: 27538
+MD5sum: 25d20fc73836b0ed2c3986aa8352eba1
+SHA1: 4d480106541e71d46cb1d351484ac59d81c5c3c8
+SHA256: 80c4bc2829b1390585cc6c0a786ef7157ee88c823a6c599a80cd57b0b7293014
+SHA512: 16df7f6e8c628657fbbcd8221cc997c1ad3ccbd804f857ff12022f4015a85426221e8c05fc74b4fd3c922ed2c1c3781231f5588ab406ba9ca61eb24892a55b96
+Homepage: https://its2pawan.github.io/rattle-registry/
+Description: RattleHub unofficial package registry CLI for the Rattle language
+ rattle is the command-line client for RattleHub, an unofficial,
+ community package registry for the Rattle language, by Its2Pawan.
+ It searches, lists, inspects and installs Rattle libraries from a
+ bundled JSON index, verifying SHA-256 checksums on install, and
+ never executes code from installed packages.
+ .
+ This is NOT Anthropic's official Rattle compiler and no Rattle
+ compiler is included (it cannot be built or redistributed here).
+ RattleHub is not affiliated with, endorsed by, or supported by
+ Anthropic. Rattle is a research preview, so treat every package
+ as experimental.
+

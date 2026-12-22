@@ -43,7 +43,7 @@ nothing here is verified with the Rattle compiler.
   [Its2Pawan/rattle-libraries](https://github.com/Its2Pawan/rattle-libraries):
   `rattle-json`, `rattle-http`, `rattle-websocket` and `rattle-discord`
   (status `tested`), plus `rattle-tls` (status `design-only`).
-- CLI commands runnable via `npx -y github:Its2Pawan/rattle-registry`:
+- CLI commands runnable via `npx -y github:Its2Pawan/rattlehub`:
   `search`, `list`, `info`, `install` and `publish`.
 - Checksum verification on install (SHA-256 over the package folder,
   method in `docs/CHECKSUM.md`), GitHub-HTTPS-only repository allowlist,
