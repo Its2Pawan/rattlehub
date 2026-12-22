@@ -1,0 +1,12 @@
+# TEMPLATE: copy this folder, then rename "rattle-example" below to your
+# package name (e.g. "rattle-mything"). Keep the load line as-is.
+# Same rattle_library shape as the packages in Its2Pawan/rattle-libraries
+# (e.g. rattle-queue/BUILD.bazel). Not yet built with the Rattle toolchain.
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+rattle_library(
+    name = "rattle-example",
+    srcs = ["src/lib.rs"],
+    deps = ["@rattle//library/std"],
+    visibility = ["//visibility:public"],
+)

@@ -1,7 +1,7 @@
 # RattleHub
 
 ![Status](https://img.shields.io/badge/status-unofficial%20community%20registry-orange)
-![Version](https://img.shields.io/badge/version-0.3.0-blue)
+![Version](https://img.shields.io/badge/version-0.3.1-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Author](https://img.shields.io/badge/author-Its2Pawan-purple)
 
@@ -42,6 +42,14 @@ npx -y github:Its2Pawan/rattlehub install rattle-json
 `install` downloads the package folder from its GitHub repository, checks
 it against the checksum recorded in the index, and places it in your
 project. It does not run any code from the package.
+
+> **Animated installer (0.3.1).** In an interactive terminal, `install`
+> (and the APT `setup.sh` in [docs/APT.md](docs/APT.md)) shows a spinner
+> and progress while it works. The animation is display-only: when output
+> is piped or redirected (non-TTY), plain log lines are printed instead,
+> and setting `NO_COLOR=1` turns the animation and colours off entirely,
+> e.g. `NO_COLOR=1 npx -y github:Its2Pawan/rattlehub install rattle-json`.
+> If a step fails, the full error log is printed either way.
 
 ## Commands
 
@@ -146,42 +154,54 @@ Example entry:
 }
 ```
 
-## Publishing a package
+## Publish your own package (fork method)
 
 Publishing is a pull request, not an upload: your package files stay in
 your own GitHub repository, the registry only indexes metadata plus a
 checksum, and the package goes live after a maintainer merges the PR —
-not instantly. The CLI can automate the fork, commit and pull request
-for you:
+not instantly. Start from the [`template/`](template/) folder in this
+repository — copy it, rename it to your package name, and edit
+`rattlehub.json` inside it. Then pick either path:
+
+**Path A — browser fork (no CLI, no token):**
+
+1. Fork [Its2Pawan/rattlehub](https://github.com/Its2Pawan/rattlehub)
+   on GitHub.
+2. In your fork, add your package's entry to the package list in
+   `index.json` (fields and an example are in
+   [Index format](#index-format) above).
+3. Open a pull request from your fork to `Its2Pawan/rattlehub`.
+
+Step-by-step guide: [docs/FORK-PUBLISH.md](docs/FORK-PUBLISH.md).
+
+**Path B — CLI (automates the fork, commit and PR):**
 
 ```bash
 # Scaffold a package folder, then edit rattlehub.json and push the
 # package to a public GitHub repository
-rattlehub init my-package
+rattle init my-package
 
 # Preview the index entry (no token needed, nothing changes on GitHub)
-rattlehub publish --dry-run --folder ./my-package
+rattle publish --dry-run --folder ./my-package
 
 # Fork the registry, commit the entry and open the pull request
 # (prints the PR link)
-rattlehub publish --auto --folder ./my-package
+rattle publish --auto --folder ./my-package
 ```
 
+`rattle` is the APT-installed command; without it, the same commands
+run as `rattlehub …` or `npx -y github:Its2Pawan/rattlehub …`.
 `--auto` needs a GitHub fine-grained token in the `RATTLEHUB_TOKEN`
-environment variable, scoped to your `rattle-registry` fork with
-Contents and Pull requests read/write. Full walkthrough — token setup,
-manifest format, package requirements, duplicates/updates and FAQ — in
+environment variable, scoped to your `rattlehub` fork with Contents
+and Pull requests read/write. Full walkthrough — token setup, manifest
+format, package requirements, duplicates/updates and FAQ — in
 [docs/AUTO-PUBLISH.md](docs/AUTO-PUBLISH.md).
 
-**Manual fallback (no token):** plain `rattlehub publish --folder
-./my-package` prints the validated entry JSON; fork this repository,
-add the entry to the package list in `index.json`, and open a pull
-request yourself.
-
-Be honest in your entry: if the code is a design or interface with no
-real implementation yet, use `"status": "design-only"` in the manifest.
-If your tests ran under `rustc` rather than the Rattle compiler, say so
-in your package README.
+**Rules, in one line:** name it `rattle-<name>`, include the correct
+SHA-256 checksum, report your test count honestly (say if tests ran
+under `rustc`, not the Rattle compiler; use `"status": "design-only"`
+for a design with no real implementation), and remember RattleHub is
+unofficial.
 
 ## Security
 

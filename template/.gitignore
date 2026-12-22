@@ -1,0 +1,19 @@
+# Rust / rustc build output (this template builds with plain rustc, no Cargo)
+/target/
+*.rlib
+*.rmeta
+*.d
+
+# Test / example binaries built by the README commands
+/rattle-example-test
+/rattle-example-basic
+
+# Bazel
+/bazel-*
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*~

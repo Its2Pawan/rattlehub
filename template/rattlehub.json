@@ -1,0 +1,16 @@
+{
+  "name": "rattle-example",
+  "version": "0.1.0",
+  "description": "Example starter package for RattleHub: dependency-free text slugify (replace with your own one-line description)",
+  "author": "YourName",
+  "repo": "https://github.com/your-username/your-repo",
+  "path": ".",
+  "keywords": [
+    "example",
+    "slugify",
+    "template"
+  ],
+  "tests": 7,
+  "status": "tested",
+  "license": "MIT"
+}
