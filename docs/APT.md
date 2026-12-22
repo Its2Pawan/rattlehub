@@ -12,6 +12,21 @@ This downloads the repository signing key, adds the RattleHub APT source,
 runs `apt-get update`, and installs the `rattle` package. It is safe to run
 again (idempotent) and changes nothing else on your system.
 
+> **Animated installer (0.3.1).** In an interactive terminal the setup
+> script shows a spinner and step progress while each step runs; the
+> underlying commands are unchanged. When output is piped or redirected
+> (non-TTY, e.g. in CI logs), it prints plain log lines instead. To turn
+> the animation and colours off entirely, set `NO_COLOR=1`:
+>
+> ```bash
+> curl -fsSL https://its2pawan.github.io/rattlehub/setup.sh | sudo env NO_COLOR=1 bash
+> ```
+>
+> If a step fails, the spinner stops and the full command output / error
+> log is printed, so failures are never hidden behind the animation.
+> The `rattle install` command animates the same way and honours
+> `NO_COLOR=1` too.
+
 > Prefer to read a script before running it with `sudo`? That is a good
 > habit. Download it first, inspect it, then run it — or use the manual
 > steps below, which do exactly the same thing.
@@ -51,7 +66,7 @@ can change at any time. Treat every package here as experimental.
 
 | Package | Version | Contents |
 |---|---|---|
-| `rattle` | 0.3.0 | Unofficial RattleHub CLI — installs `/usr/bin/rattle`. Depends on Node.js (>= 18). **Not** the Anthropic Rattle compiler. |
+| `rattle` | 0.3.1 | Unofficial RattleHub CLI — installs `/usr/bin/rattle`. Depends on Node.js (>= 18). **Not** the Anthropic Rattle compiler. |
 | `rattle-libraries` | 0.3.0 | Community Rattle library folders (for example `rattle-json`, `rattle-http`, `rattle-websocket`), installed under `/usr/share/rattle-libraries/`. |
 
 Both packages are architecture-independent (`Architecture: all`).

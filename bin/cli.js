@@ -9,7 +9,8 @@
  */
 
 const { loadIndex } = require('../lib/index-loader');
-const { searchPackages, listPackages, packageInfo, findPackage } = require('../lib/commands-core');
+const { listPackages, packageInfo, findPackage } = require('../lib/commands-core');
+const { interactiveSearch } = require('../lib/search-interactive');
 
 let VERSION = '0.1.0';
 try {
@@ -25,7 +26,11 @@ Usage:
   rattlehub <command> [arguments] [--index <https-url>]
 
 Commands:
-  search <query>            Search packages by name, keyword or description
+  search [query] [--no-install]
+                            Search packages by name, keyword or description
+                            (no query = all packages). In a terminal, choose
+                            with up/down + Enter to install right away
+                            (q/Esc cancels); piped output never prompts
   list                      List every package in the registry
   info <package>            Show full details for one package
   install <package> [...]   Install one or more packages
@@ -48,8 +53,9 @@ Options:
   --index <https-url>       Use a remote index.json instead of the bundled one
                             (https only; http:// is rejected). Works with
                             search, list, info and install.
-  --target <dir>            install: directory to install into
-  --force                   install/init: overwrite existing files
+  --no-install              search: only show results, never prompt or install
+  --target <dir>            install/search: directory to install into
+  --force                   install/search/init: overwrite existing files
   --folder <dir>            publish: package folder (default ".")
   --auto                    publish: auto-publish via pull request
                             (set RATTLEHUB_TOKEN in the environment)
@@ -57,7 +63,9 @@ Options:
 
 Examples:
   rattlehub list
+  rattlehub search
   rattlehub search json
+  rattlehub search --no-install json
   rattlehub info rattle-json
   rattlehub install rattle-json rattle-http
   rattlehub search discord --index https://example.com/index.json
@@ -212,15 +220,34 @@ async function run(argv) {
 
   switch (command) {
     case 'search': {
-      rejectUnknownFlags(args, command);
-      const query = args.join(' ').trim();
-      if (!query) {
-        throw new UsageError('Missing search query. Usage: rattlehub search <query>');
-      }
+      // search [query] [--no-install] [--target <dir>] [--force]
+      // Bina query: saare packages. TTY par arrow-key choose karke wahi
+      // se install; non-TTY / --no-install par sirf list, prompt kabhi
+      // nahi (lib/search-interactive.js). --target/--force parseArgs
+      // pehle hi nikaal chuka hai, isliye args me sirf query bachta hai.
+      const noInstall = args.includes('--no-install');
+      const queryArgs = args.filter((arg) => arg !== '--no-install');
+      rejectUnknownFlags(queryArgs, command);
+      const query = queryArgs.join(' ').trim();
       const index = await loadIndex({ index: options.index });
-      const output = searchPackages(index, query);
-      console.log(output);
-      return output.startsWith('Error:') ? 1 : 0;
+      const { chosen } = await interactiveSearch(index, query, { noInstall });
+      if (!chosen) return 0; // list-only, cancel, ya koi result nahi
+      // Choose hua to wahi animated install flow jo `install` use karta
+      // hai (lib/install.js + lib/spinner.js), koi duplicate code nahi.
+      let installPackages;
+      try {
+        ({ installPackages } = require('../lib/install'));
+      } catch (err) {
+        if (err && err.code === 'MODULE_NOT_FOUND') {
+          throw new Error('Install is not available in this build: lib/install.js is missing.');
+        }
+        throw err;
+      }
+      await installPackages(index, [chosen.name], {
+        target: options.target,
+        force: options.force,
+      });
+      return 0;
     }
 
     case 'list': {
@@ -265,8 +292,11 @@ async function run(argv) {
         throw err;
       }
       const index = await loadIndex({ index: options.index });
-      // installPackages prints its own progress/result lines; its
-      // return value is not printed again (that would duplicate output).
+      // installPackages prints its own progress/result lines (spinner
+      // on stderr when animated, plain stage lines otherwise; see
+      // lib/spinner.js); its return value is not printed again (that
+      // would duplicate output). Remote --index loading spinner is
+      // handled inside loadIndex, so search/list/info get it too.
       await installPackages(index, args, {
         target: options.target,
         force: options.force,

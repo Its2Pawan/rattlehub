@@ -2,6 +2,27 @@
 
 All notable changes to RattleHub are documented here.
 
+## [0.3.1] - 2026-12-22
+
+Animated installer release. CLI/setup version bumped to 0.3.1; the
+fifteen registry packages stay at version 0.3.0.
+
+### Added
+
+- Animated installer: `setup.sh` and the CLI `install` command now show
+  a spinner and progress in an interactive terminal while steps run.
+- `NO_COLOR=1` disables the animation and colours; piped or redirected
+  (non-TTY) output automatically falls back to plain log lines, so CI
+  and log files stay readable.
+- On failure the animation stops and the full command output / error log
+  is printed — errors are never hidden behind the spinner.
+
+### Changed
+
+- Installer animation is display-only: install steps, checksum
+  verification, dry-run behaviour (`RATTLEHUB_SETUP_DRY_RUN=1`) and exit
+  codes are unchanged.
+
 ## [0.2.0] - 2026-12-22
 
 Registry site and index updated to nine packages, all at version 0.2.0.

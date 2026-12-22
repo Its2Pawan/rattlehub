@@ -11,7 +11,7 @@
 #                     ...) built from ../rattle-libraries.
 #
 # Output (APT pool layout):
-#   apt/pool/main/r/rattle/rattle_0.3.0_all.deb
+#   apt/pool/main/r/rattle/rattle_0.3.1_all.deb
 #   apt/pool/main/r/rattle-libraries/rattle-libraries_<version>_all.deb
 #
 # This script only builds .deb files into the pool. It does NOT generate
@@ -24,7 +24,7 @@
 # public keyring (rattlehub-archive-keyring.gpg) is published.
 #
 # Environment overrides:
-#   RATTLE_VERSION            rattle package version   (default: 0.3.0)
+#   RATTLE_VERSION            rattle package version   (default: 0.3.1)
 #   RATTLE_LIBRARIES_VERSION  libraries version        (default: read from
 #                             ../rattle-libraries/package.json, else 0.3.0)
 #   RATTLE_LIBRARIES_DIR      libraries source dir     (default: ../rattle-libraries)
@@ -42,7 +42,7 @@ POOL_DIR="${APT_POOL_DIR:-${REGISTRY_DIR}/apt/pool}"
 MAINTAINER="Its2Pawan"
 HOMEPAGE="https://github.com/Its2Pawan/rattle-registry"
 
-RATTLE_VERSION="${RATTLE_VERSION:-0.3.0}"
+RATTLE_VERSION="${RATTLE_VERSION:-0.3.1}"
 
 # Read "version" from a package.json without requiring node/jq.
 json_version() {

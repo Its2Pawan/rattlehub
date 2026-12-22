@@ -488,6 +488,122 @@ async function main() {
     removeDir(autoDir);
   }
 
+  // (n) Interactive search (worker 6): non-TTY par sirf list, prompt
+  //     kabhi nahi (spawnSync pipes = non-TTY, isliye ye tests hang
+  //     bhi nahi hone chahiye); --no-install bhi sirf results;
+  //     arrow/number choose fake TTY streams se unit-test hota hai.
+  {
+    const packages = indexPackages(index);
+    const rAll = runCli(['search'], 15000);
+    const missingAll = packages
+      .map((entry) => entry && entry.name)
+      .filter(Boolean)
+      .filter((name) => !rAll.output.includes(name));
+    const noPromptAll = !rAll.output.includes('Install kaun sa');
+    report(
+      rAll.status === 0 && missingAll.length === 0 && noPromptAll &&
+        rAll.output.includes(`All ${packages.length} packages:`),
+      '(n1) search (bina query, non-TTY) saare packages list karta hai, prompt nahi',
+      rAll.status === 0 && missingAll.length === 0 && noPromptAll
+        ? `packages listed: ${packages.length}, prompt absent: ${noPromptAll}`
+        : `exit=${rAll.status} missing=${missingAll.join(', ')} promptAbsent=${noPromptAll}\n${excerpt(rAll.output, 20)}`
+    );
+
+    const jsonEntry = findEntry(index, 'rattle-json');
+    const rNoInstall = runCli(['search', '--no-install', 'json'], 15000);
+    const showsLine = jsonEntry &&
+      rNoInstall.output.includes(`rattle-json@${jsonEntry.version}`) &&
+      rNoInstall.output.includes(`${jsonEntry.tests} tests`) &&
+      rNoInstall.output.includes(jsonEntry.description);
+    report(
+      rNoInstall.status === 0 && showsLine && !rNoInstall.output.includes('Install kaun sa'),
+      '(n2) search --no-install json sirf results (naam/version/tests/description), prompt nahi',
+      rNoInstall.status === 0 && showsLine
+        ? excerpt(rNoInstall.output, 4)
+        : `exit=${rNoInstall.status}\n${excerpt(rNoInstall.output, 10)}`
+    );
+
+    // Non-TTY bina NO_COLOR ke bhi: koi prompt, koi ANSI colour nahi.
+    const pipeEnv = { ...process.env };
+    delete pipeEnv.NO_COLOR;
+    delete pipeEnv.FORCE_COLOR;
+    const rPipe = spawnSync(process.execPath, [CLI, 'search', 'discord'], {
+      cwd: ROOT, encoding: 'utf8', timeout: 15000, env: pipeEnv,
+    });
+    const pipeOut = `${rPipe.stdout || ''}\n${rPipe.stderr || ''}`;
+    const pipeClean = rPipe.status === 0 &&
+      pipeOut.includes('rattle-discord') &&
+      !pipeOut.includes('Install kaun sa') &&
+      !pipeOut.includes('\x1b[');
+    report(
+      pipeClean,
+      '(n3) search discord piped (non-TTY, bina NO_COLOR) prompt/ANSI ke bina list deta hai',
+      pipeClean ? excerpt(pipeOut, 5) : `exit=${rPipe.status}\n${excerpt(pipeOut, 10)}`
+    );
+
+    // Unit: mode decision + number parsing + fake-TTY arrow/number choose.
+    try {
+      const { PassThrough } = require('node:stream');
+      const search = require(path.join(ROOT, 'lib', 'search-interactive.js'));
+      const modesOk =
+        search.decideMode({ input: { isTTY: true, setRawMode() {} }, output: { isTTY: true }, env: {}, resultsCount: 3 }) === 'arrow' &&
+        search.decideMode({ input: { isTTY: true }, output: { isTTY: true }, env: {}, resultsCount: 3 }) === 'number' &&
+        search.decideMode({ input: { isTTY: false }, output: { isTTY: false }, env: {}, resultsCount: 3 }) === 'none' &&
+        search.decideMode({ input: { isTTY: true, setRawMode() {} }, output: { isTTY: true }, env: {}, noInstall: true, resultsCount: 3 }) === 'none';
+      const parseOk =
+        search.parseNumberChoice('2', 3).index === 1 &&
+        search.parseNumberChoice('', 3).kind === 'skip' &&
+        search.parseNumberChoice('q', 3).kind === 'skip' &&
+        search.parseNumberChoice('99', 3).kind === 'invalid';
+      report(
+        modesOk && parseOk,
+        '(n4) search mode decision (arrow/number/none/--no-install) + number parsing',
+        `modesOk=${modesOk} parseOk=${parseOk}`
+      );
+
+      const expectedSecond = search.searchResults(index, 'discord')[1].name;
+      async function fakeChoose(keys, { raw, env }) {
+        const input = new PassThrough();
+        input.isTTY = true;
+        if (raw) input.setRawMode = (value) => { input.rawMode = value; };
+        let captured = '';
+        const output = { isTTY: true, columns: 100, rows: 24, write: (s) => { captured += s; } };
+        const pending = search.interactiveSearch(index, 'discord', {
+          input, output, env: env || {}, delayMs: 0,
+        });
+        await new Promise((res) => setTimeout(res, 30));
+        for (const key of keys) {
+          input.write(key);
+          await new Promise((res) => setTimeout(res, 15));
+        }
+        const { chosen } = await pending;
+        return { chosen: chosen && chosen.name, captured, rawModeAfter: input.rawMode };
+      }
+
+      const arrowPick = await fakeChoose(['\x1b[B', '\r'], { raw: true });
+      const arrowCancel = await fakeChoose(['q'], { raw: true });
+      const arrowNoColor = await fakeChoose(['\x1b[B', '\r'], { raw: true, env: { NO_COLOR: '1' } });
+      const numberPick = await fakeChoose(['2\n'], { raw: false });
+      const numberSkip = await fakeChoose(['\n'], { raw: false });
+      const chooseOk =
+        arrowPick.chosen === expectedSecond && arrowPick.rawModeAfter === false &&
+        arrowCancel.chosen === null &&
+        arrowNoColor.chosen === expectedSecond && !arrowNoColor.captured.includes('\x1b[36m') &&
+        numberPick.chosen === expectedSecond &&
+        numberPick.captured.includes('Install kaun sa? number ya Enter skip') &&
+        numberSkip.chosen === null;
+      report(
+        chooseOk,
+        '(n5) fake-TTY arrow down+Enter / q cancel / NO_COLOR bina colour / number prompt choose+skip',
+        chooseOk
+          ? `arrow+number dono ne ${expectedSecond} choose kiya; q/Enter-skip par kuch install nahi`
+          : `arrow=${arrowPick.chosen} cancel=${arrowCancel.chosen} noColor=${arrowNoColor.chosen} number=${numberPick.chosen} skip=${numberSkip.chosen} expected=${expectedSecond}`
+      );
+    } catch (err) {
+      report(false, '(n4/n5) interactive search unit tests', err.stack || err.message);
+    }
+  }
+
   return finish();
 }
 

@@ -55,7 +55,7 @@ project. It does not run any code from the package.
 
 | Command | What it does |
 |---|---|
-| `search <query>` | Search package names, descriptions and keywords |
+| `search [query] [--no-install]` | Search names/descriptions/keywords (no query = all packages); in a terminal, pick with ↑/↓ + Enter to install right away (q/Esc cancels). Piped output and `--no-install` only list results, never prompt |
 | `list` | List every package in the index |
 | `info <name>` | Show version, author, repo, tests, status and checksum |
 | `install <name>` | Download and checksum-verify a package into your project |
